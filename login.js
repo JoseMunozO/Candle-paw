@@ -1,11 +1,25 @@
+// ⭐️ ASSETS PREDETERMINADOS POR GÉNERO (Necesarios para la lógica de abajo) ⭐️
+const DEFAULT_ASSETS = {
+    MALE: 'default_male.png',
+    FEMALE: 'default_female.png',
+    UNKNOWN: 'default.png'
+};
+
 // --- SIMULERAD DATA: Lista över användare (Mock Data) ---
+// ⭐️ Añadido el campo 'gender' ⭐️
 const USERS_DATA = [
-    { id: 'user1', email: 'alice@example.com', name: 'Alice', img: 'img/user1.png', pass: 'pass1' },
-    { id: 'user2', email: 'bob@example.com', name: 'Bob', img: 'img/user2.png', pass: 'pass2' },
-    { id: 'user3', email: 'carl@example.com', name: 'Carl', img: 'img/user3.png', pass: 'pass3' },
-    { id: 'user4', email: 'david@example.com', name: 'David', img: 'img/user4.png', pass: 'pass4' },
-    { id: 'user5', email: 'eva@example.com', name: 'Eva', img: 'img/user5.png', pass: 'pass5' },
-    { id: 'user6', email: 'frank@example.com', name: 'Frank', img: 'img/user6.png', pass: 'pass6' }
+    // Alice: Tiene imagen propia.
+    { id: 'user1', email: 'alice@example.com', name: 'Alice', gender: 'FEMALE', img: '', pass: 'pass1' },
+    // Bob: No tiene imagen (usará default_male.png).
+    { id: 'user2', email: 'bob@example.com', name: 'Bob', gender: 'MALE', img: '', pass: 'pass2' }, 
+    // Carl: No tiene imagen (usará default_male.png).
+    { id: 'user3', email: 'carl@example.com', name: 'Carl', gender: 'MALE', img: '', pass: 'pass3' },
+    // David: Tiene imagen propia.
+    { id: 'user4', email: 'david@example.com', name: 'David', gender: 'MALE', img: '', pass: 'pass4' },
+    // Eva: No tiene imagen (usará default_female.png).
+    { id: 'user5', email: 'eva@example.com', name: 'Eva', gender: 'FEMALE', img: '', pass: 'pass5' },
+    // Frank: Género desconocido (usará default.png).
+    { id: 'user6', email: 'frank@example.com', name: 'Frank', gender: 'UNKNOWN', img: '', pass: 'pass6' }
 ];
 
 // --- 1. Definition av HTML-elementvariabler ---
@@ -41,8 +55,6 @@ const displayError = (errorElement, message) => {
 
 /**
  * Visar det generella felmeddelandet con los estilos exactos de la maqueta.
- * @param {string} message - Meddelandet att visa.
- * @param {boolean} isSuccess - Sant si es un mensaje de bienvenida/éxito.
  */
 const displayGeneralError = (message, isSuccess = false) => {
     if (generalError) {
@@ -51,13 +63,10 @@ const displayGeneralError = (message, isSuccess = false) => {
         if (message) {
             generalError.classList.add('active'); 
 
-            // ÉXITO (Välkommen): Fondo verde pálido, Borde verde oscuro
-            // Se usa 'message.includes' como fallback por si isSuccess no se pasa correctamente
             if (isSuccess || message.includes('Välkommen tillbaka') || message.includes('lyckades')) {
                 generalError.classList.remove('error-message-style');
                 generalError.classList.add('success-message-style');
             } 
-            // ERROR (Fel): Fondo rojo pálido, Borde marrón oscuro
             else { 
                 generalError.classList.remove('success-message-style');
                 generalError.classList.add('error-message-style');
@@ -76,20 +85,19 @@ const quickLogin = (email, name) => {
     displayError(emailError, "");
     displayError(passwordError, "");
     
-    if (emailInput) {
+    // ⭐️ CORRECCIÓN DEL BUG: Se asegura que ambos inputs existan antes de manipularlos ⭐️
+    if (emailInput && passwordInput) {
         emailInput.value = email;
+        passwordInput.value = ''; // Limpiamos la contraseña
+        passwordInput.focus(); // Enfocamos el campo
         
-        // Limpiamos la contraseña y enfocamos el campo para que el usuario la introduzca.
-        if(passwordInput) {
-            passwordInput.value = ''; 
-            passwordInput.focus();
-        }
-
-        // Mostramos el mensaje de bienvenida
         displayGeneralError(`Välkommen tillbaka, ${name}! Vänligen ange ditt lösenord.`, true);
     }
 };
 
+/**
+ * Lógica para seleccionar la imagen del usuario basado en el género y renderizar la cuadrícula.
+ */
 const renderUserGrid = () => {
     if (!userGridContainer) return;
 
@@ -97,6 +105,7 @@ const renderUserGrid = () => {
     
     let usersToDisplay = [...USERS_DATA];
     
+    // Mueve el último usuario al principio
     if (lastUserId) {
         const lastUserIndex = usersToDisplay.findIndex(u => u.id === lastUserId);
         if (lastUserIndex !== -1) {
@@ -105,6 +114,7 @@ const renderUserGrid = () => {
         }
     }
 
+    // Guarda el CTA card para reinsertarlo después
     const ctaCard = userGridContainer.querySelector('.cta-card');
     userGridContainer.innerHTML = ''; 
 
@@ -112,16 +122,30 @@ const renderUserGrid = () => {
         const card = document.createElement('div');
         card.classList.add('user-card');
         
-        const userImgSrc = user.img ? user.img : 'img/default.png'; 
+        // LÓGICA DE SELECCIÓN DE IMAGEN POR GÉNERO
+        let userImgSrc = user.img ? user.img : ''; 
+
+        if (!userImgSrc || userImgSrc.trim() === '') {
+            if (user.gender === 'FEMALE') {
+                userImgSrc = DEFAULT_ASSETS.FEMALE;
+            } else if (user.gender === 'MALE') {
+                userImgSrc = DEFAULT_ASSETS.MALE;
+            } else {
+                userImgSrc = DEFAULT_ASSETS.UNKNOWN;
+            }
+        }
+        
         card.addEventListener('click', () => quickLogin(user.email, user.name));
 
         card.innerHTML = `
             <img src="${userImgSrc}" alt="${user.name}">
             <p>${user.name}</p>
         `;
+        
         userGridContainer.appendChild(card);
     });
     
+    // Reinserta el CTA card
     if (ctaCard) {
         userGridContainer.appendChild(ctaCard);
     }
@@ -144,7 +168,6 @@ const setupInputFocus = () => {
 
 /**
  * Maneja el evento de envío del formulario de inicio de sesión.
- * Incluye la validación de campos y la verificación de credenciales.
  */
 const handleLogin = (e) => {
     e.preventDefault(); 

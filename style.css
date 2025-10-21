@@ -9,22 +9,22 @@
     --bg-main: #f0ddbb; /* Huvudbakgrund (Beige/Ljusbrun) */
     --bg-header: #8aa68a; /* Mörkgrön header */
     --bg-light: #e0d0a8; /* Ljusare beige para botones/input-fält */
-    --bg-box: #8aa68a; /* Mörkgrön para la caja de login */
-    --accent: #e4c48a; /* Ljus orange/beige accentfärg (Login-knapp) */
+    --bg-box: #8aa68a; /* Mörkgrön para la caja de login y botones */
+    --accent: #e4c48a; /* Ljus orange/beige accentfärg (USADO EN BOTONES) */
     --text-dark: #3c2f2f; /* Mörk text - COLOR PRINCIPAL DEL TEXTO Y BORDE */
     --border-radius-base: 14px; 
     --border-radius-large: 18px; 
     --error-red: #c96e6e; /* SUAVE: Tono suave de rojo para errores in-line */
     --border-dark: #3c2f2f; /* Borde oscuro/negro (para inputs/botones) */
     
-    /* ⭐️ ADICIÓN CLAVE: Colores para mensajes de ÉXITO (SUCCESS) ⭐️ */
-    --success-bg: #E6F5E6;     /* Fondo verde pálido */
-    --success-border: #38761D; /* Borde y texto verde oscuro */
+    /* Colores para mensajes de ÉXITO (SUCCESS) */
+    --success-bg: #E6F5E6;     
+    --success-border: #38761D; 
 
-    /* ⭐️ ADICIÓN CLAVE: Colores para mensajes de ERROR GENERAL ⭐️ */
-    --error-general-bg: #F8E6E6;    /* Fondo rojo pálido */
-    --error-general-border: #70472A;/* Borde marrón oscuro (de tu paleta) */
-    --error-general-text: #A31E1E;  /* Texto rojo oscuro */
+    /* Colores para mensajes de ERROR GENERAL */
+    --error-general-bg: #F8E6E6;    
+    --error-general-border: #70472A;
+    --error-general-text: #A31E1E;  
 
     /* Contorno muy fino (0.5px) para nitidez */
     --text-stroke: 
@@ -43,17 +43,14 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    font-size: 1.1rem; /* Aprox 17.6px */
+    font-size: 1.1rem;
 }
 
-/* ⭐️ APLICAR CONTORNO (STROKE) A ELEMENTOS CLAVE (Incluyendo footer h4) ⭐️ */
+/* ⭐️ APLICAR CONTORNO (STROKE) A ELEMENTOS CLAVE ⭐️ */
 nav a, 
 .login-section label,
-.login-btn,
-.forgot,
-.create-btn,
 footer p,
-footer a, /* Añadido para los enlaces del footer */
+footer a, 
 footer h4 { 
     color: var(--bg-light); 
     text-shadow: var(--text-stroke); 
@@ -72,10 +69,17 @@ footer h4 {
     color: var(--text-dark); 
     font-size: 20px; 
     font-weight: 600; 
+    padding: 10px 0; 
+    text-align: center;
 }
 .error-message {
     text-shadow: none;
     color: var(--error-red); 
+}
+/* Enlace "Glömt Lösenord" */
+.forgot {
+    color: var(--bg-light); 
+    text-shadow: var(--text-stroke);
 }
 
 
@@ -85,16 +89,27 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 60px;
+    padding: 12px 60px; /* Padding para escritorio */
     border-bottom: 2px solid var(--text-dark); 
+    position: relative; 
 }
 
+.logo a {
+    display: block; 
+}
+
+/* ⭐️ LOGO ⭐️ */
 .logo img {
-    width: 65px;
-    height: 65px;
+    width: 90px; 
+    height: 90px;
     border-radius: 50%;
     border: 2px solid var(--text-dark);
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease; 
+}
+
+.logo img:hover {
+    transform: scale(1.05);
 }
 
 nav ul {
@@ -122,7 +137,17 @@ nav a:hover {
     box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.3);
 }
 
-/* ---------- HUVUDINNEHÅLL (MAIN) ---------- */
+/* ⭐️ ICONO HAMBURGUESA: Oculto por defecto ⭐️ */
+.hamburger-menu {
+    display: none;
+    cursor: pointer;
+    font-size: 40px; 
+    color: var(--bg-light);
+    text-shadow: var(--text-stroke);
+    z-index: 1000;
+}
+
+/* ---------- MAIN ---------- */
 main {
     flex: 1;
     display: grid; 
@@ -136,7 +161,7 @@ main {
     padding: 60px 40px; 
 }
 
-/* ---------- VÄNSTER SIDA (TÍTULO + COMUNIDAD) ---------- */
+/* ---------- GRID DE USUARIOS ---------- */
 .users-section {
     display: flex;
     flex-direction: column;
@@ -145,14 +170,6 @@ main {
     align-items: flex-start; 
     text-align: left; 
 }
-
-@media (max-width: 900px) {
-    .users-section {
-        align-items: center;
-        text-align: center;
-    }
-}
-
 
 .users-section h1 {
     font-family: "Brush Script MT", cursive; 
@@ -173,6 +190,7 @@ main {
 
 .user-grid {
     display: grid;
+    /* Para escritorio, sigue usando auto-fit para mayor flexibilidad */
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
     gap: 25px;
     max-width: 550px; 
@@ -182,7 +200,7 @@ main {
     background-color: #fff8e6;
     border-radius: var(--border-radius-base);
     box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
-    overflow: hidden;
+    overflow: hidden; 
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     border: 1px solid var(--text-dark);
     cursor: pointer; 
@@ -200,6 +218,7 @@ main {
     object-fit: cover;
     border-bottom: 1px solid var(--text-dark);
 }
+
 
 .user-card.cta-card {
     background-color: var(--accent); 
@@ -219,30 +238,8 @@ main {
     padding: 0;
 }
 
-.contact-social-left {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-top: 20px;
-    font-size: 20px; 
-}
 
-.contact-social-left a {
-    text-decoration: none;
-    color: var(--text-dark);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 600;
-}
-
-.contact-social-left img {
-    width: 25px;
-    height: 25px;
-}
-
-
-/* ---------- INLOGGNINGSSEKTION (FORMULÄR) ---------- */
+/* ---------- SECCIÓN DE FORMULARIO (LOGIN/CREATE ACCOUNT) ---------- */
 .login-section {
     display: flex;
     justify-content: center;
@@ -262,7 +259,7 @@ main {
     border: 2px solid var(--text-dark);
 }
 
-/* ⭐️ CRÍTICO: Configuración de visibilidad del mensaje general ⭐️ */
+/* ESTILOS DE MENSAJES DE ERROR/ÉXITO GENERAL */
 #general-error {
     display: none; 
     padding: 14px; 
@@ -274,20 +271,16 @@ main {
     border: 2px solid; 
     transition: all 0.3s ease; 
     font-size: 24px; 
-    
-    /* Inicialmente oculto */
     opacity: 0; 
     visibility: hidden;
 }
 
-/* ⭐️ CRÍTICO: Mostrar el mensaje cuando JS añade 'active' ⭐️ */
 #general-error.active {
     display: block;
     opacity: 1;
     visibility: visible;
 }
 
-/* ⭐️ ADICIÓN: Estilo para el ÉXITO (usado por JS) ⭐️ */
 #general-error.success-message-style {
     background-color: var(--success-bg); 
     color: var(--success-border); 
@@ -295,7 +288,6 @@ main {
     text-shadow: none; 
 }
 
-/* ⭐️ ADICIÓN: Estilo para el ERROR (usado por JS) ⭐️ */
 #general-error.error-message-style {
     background-color: var(--error-general-bg);
     color: var(--error-general-text); 
@@ -310,29 +302,21 @@ main {
     gap: 5px;
 }
 
-.login-section label {
-    font-size: 22px; 
-}
 
-/* ⭐️ INPUTS ⭐️ */
+/* ESTILOS DE INPUTS */
 .login-section input {
     padding: 14px; 
     border-radius: 8px;
     outline: none;
-    
     font-family: "Grape Nuts", cursive; 
     font-size: 24px; 
-    
     background-color: var(--bg-light);
     color: var(--text-dark); 
-    
     border: 2px solid var(--border-dark); 
     box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2);
-    
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* ⭐️ Placeholder con contorno ⭐️ */
 .login-section input::placeholder {
     opacity: 1; 
     font-style: normal; 
@@ -347,7 +331,7 @@ main {
     box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2), 0 0 5px rgba(228, 196, 138, 0.7);
 }
 
-/* Estilo para mensajes de error in-line */
+/* ESTILOS DE ERRORES IN-LINE */
 .error-message {
     display: none; 
     font-size: 16px;
@@ -360,98 +344,93 @@ main {
     display: block; 
 }
 
-/* Marcar input-campo con error */
 .form-group:has(.error-message.active) input {
     border-color: var(--error-red);
 }
 
-/* ⭐️ BOTONES ⭐️ */
-.login-btn {
+
+/* ⭐️ ESTILOS DE BOTONES ⭐️ */
+
+.login-btn, 
+.create-btn {
     background-color: var(--accent); 
-    border: 2px solid var(--border-dark);
-    border-radius: 10px;
-    padding: 16px; 
+    color: var(--text-dark); 
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.4); 
     font-size: 26px; 
+    font-family: "Grape Nuts", cursive;
+    padding: 12px 25px;
+    border-radius: var(--border-radius-base);
+    border: 2px solid var(--text-dark);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4); 
     cursor: pointer;
-    
-    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
-    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
-    margin-top: 15px;
+    transition: all 0.2s ease;
+    width: 100%;
 }
 
-.login-btn:hover {
-    background-color: #e0c189;
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
-}
-
-.forgot {
-    text-align: center;
-    font-size: 20px; 
-    text-decoration: none;
-    margin-top: 8px;
-}
-
-.forgot:hover {
-    text-decoration: underline;
+.login-btn {
+    margin-top: 10px; 
 }
 
 .create-btn {
-    background-color: var(--bg-light);
-    border: 2px solid var(--border-dark);
-    border-radius: 10px;
-    padding: 16px; 
-    font-size: 24px; 
-    cursor: pointer;
-    
-    transition: all 0.3s ease;
-    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
-    margin-top: 25px;
+    margin-top: 5px; 
 }
 
+.login-btn:hover, 
 .create-btn:hover {
-    background-color: #e9d7a5;
     transform: translateY(-2px);
-    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
+    box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.5); 
+    background-color: #d8b77e; 
 }
 
-/*
-==================================================
-  ⭐️ SECCIÓN FOOTER CORREGIDA Y MEJORADA ⭐️
-==================================================
-*/
+
+/* ESTILOS DE ENLACE GLÖMT LÖSENORD */
+.forgot {
+    text-align: center;
+    text-decoration: none;
+    font-size: 22px; 
+    color: var(--bg-light); 
+    text-shadow: var(--text-stroke);
+    transition: color 0.2s ease;
+    margin-top: -5px; 
+    margin-bottom: 10px; 
+}
+
+.forgot:hover {
+    color: var(--accent); 
+    text-decoration: underline;
+}
+
+
+/* ---------- FOOTER ---------- */
 footer {
     background-color: var(--bg-header);
     border-top: 2px solid var(--text-dark);
-    padding: 20px 60px;
-    color: var(--bg-light); /* Texto más claro para mejor contraste */
+    padding: 20px 60px; /* Padding para escritorio */
+    color: var(--bg-light); 
     text-shadow: var(--text-stroke); 
 }
 
-/* Estilos de las cabeceras (h4) del footer */
 .footer-container h4 {
     color: var(--bg-light); 
-    font-size: 28px; /* Título más grande */
+    font-size: 28px; 
     margin-bottom: 15px; 
     font-family: "Grape Nuts", cursive; 
     text-shadow: var(--text-stroke); 
 }
 
-/* ⭐️ Aumento de tamaño para el texto de los párrafos del footer ⭐️ */
 footer p {
     margin: 0;
     font-size: 25px; 
-    margin-bottom: 5px; /* Espacio entre líneas de contacto */
+    margin-bottom: 5px; 
 }
 
-/* ⭐️ Aumento de tamaño y mejor formato para los enlaces del footer ⭐️ */
 footer a {
     color: var(--bg-light); 
     text-decoration: none;
     font-size: 25px; 
     text-shadow: var(--text-stroke); 
-    display: block; /* Para que cada enlace esté en su propia línea */
-    margin-bottom: 8px; /* Más espacio entre enlaces */
+    display: block; 
+    margin-bottom: 8px; 
 }
 
 footer a:hover {
@@ -462,7 +441,7 @@ footer a:hover {
 .footer-container {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start; /* Alineación al inicio para listas */
+    align-items: flex-start; 
     flex-wrap: wrap;
     gap: 30px; 
     max-width: 1400px;
@@ -472,7 +451,7 @@ footer a:hover {
 .footer-link-group {
     display: flex;
     flex-direction: column;
-    gap: 0; /* Ya usamos margin-bottom en los 'a' y 'p' */
+    gap: 0; 
     min-width: 180px;
 }
 
@@ -483,7 +462,7 @@ footer a:hover {
 }
 
 .socials img {
-    width: 35px; /* Íconos más grandes */
+    width: 35px; 
     height: 35px;
     cursor: pointer;
     transition: transform 0.2s ease;
@@ -494,7 +473,6 @@ footer a:hover {
     transform: scale(1.15);
 }
 
-/* Estilo para el copyright */
 .copyright {
     width: 100%;
     text-align: center;
@@ -506,78 +484,205 @@ footer a:hover {
     text-shadow: var(--text-stroke);
 }
 
-/* ---------- RESPONSIV DESIGN ---------- */
+/*
+==================================================
+  RESPONSIV DESIGN (MEDIA QUERIES) - FINAL CON AJUSTES DE TAMAÑO Y GRIDS
+==================================================
+*/
+
+/* ----------------- TABLET/ESCRITORIO MEDIANO (MAX 900PX) ----------------- */
 @media (max-width: 900px) {
+    
+    /* ⭐️ HEADER: A LOS BORDES! ⭐️ */
     header {
-        padding: 12px 20px;
+        padding: 10px 0; /* Solo padding vertical, 0 horizontal */
+    }
+    /* Aseguramos el espaciado interno del contenido del header */
+    header .logo {
+        padding-left: 15px; 
+    }
+    header .hamburger-menu {
+        padding-right: 15px;
     }
 
+    /* Logo responsivo: Tamaño mediano */
+    .logo img {
+        width: 70px;
+        height: 70px;
+    }
+    
+    /* Oculta la navegación normal y muestra la hamburguesa */
+    header nav {
+        display: none;
+    }
+    
+    .hamburger-menu {
+        display: block;
+        font-size: 36px;
+    }
+    
+    /* CRUCIAL: Cambia el main de 2 columnas a 1 columna */
     main {
         grid-template-columns: 1fr; 
-        padding: 40px;
+        padding: 40px 20px; 
         gap: 40px;
         max-width: 100%;
     }
     
-    nav a, .login-btn, .create-btn {
-        font-size: 20px;
-        padding: 10px 15px;
-    }
-    
-    .login-section input {
-        font-size: 22px;
-    }
-
+    /* Centrar contenido en la sección de usuarios */
     .users-section {
         align-items: center;
         text-align: center;
         max-width: 100%; 
     }
-
-    .user-grid {
-        max-width: 100%;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        justify-items: center;
-    }
-
-    .login-section form {
-        max-width: 90%;
-        padding: 30px 25px;
+    
+    .users-section h1 {
+        font-size: 60px; 
     }
     
-    .contact-social-left {
-        align-items: center;
+    /* Grid de usuarios: Fija 2 columnas para esta resolución y superiores */
+    .user-grid {
+        max-width: 100%;
+        grid-template-columns: repeat(2, minmax(140px, 1fr)); 
+        justify-items: center;
+        gap: 20px;
+    }
+
+    /* Estilos del formulario ajustados */
+    .login-section form {
+        max-width: 90%; 
+        width: 100%;
+        padding: 30px 25px;
+        margin: 0 auto; 
+    }
+
+    /* Menú Hamburguesa Activo */
+    nav#main-nav.active {
+        display: block; 
+        position: absolute;
+        top: 100%; 
+        right: 0;
+        background-color: var(--bg-header);
+        width: 100%;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        border-top: 1px solid var(--text-dark);
+        z-index: 999;
+    }
+    
+    nav#main-nav.active ul {
+        padding: 10px 0;
+    }
+
+    nav#main-nav.active a {
+        font-size: 18px;
+        padding: 8px 15px;
+    }
+
+    /* ⭐️ FOOTER: A LOS BORDES! ⭐️ */
+    footer {
+        padding: 15px 0; /* Solo padding vertical, 0 horizontal */
+    }
+    /* Añadimos padding interno al contenedor para que el texto no se pegue al borde */
+    .footer-container {
+        padding: 0 20px; 
     }
 }
 
+/* ----------------- MÓVIL PEQUEÑO (MAX 768PX) ----------------- */
 @media (max-width: 768px) {
-    footer {
-        padding: 20px 20px;
+    
+    /* ⭐️ CORRECCIÓN HEADER: Elimina el padding lateral para tocar los bordes ⭐️ */
+    header {
+        padding: 8px 0; /* Solo padding vertical, 0 horizontal */
+    }
+    /* El logo y la hamburguesa tienen que tener su propio padding interno para no pegarse */
+    header .logo {
+        padding-left: 12px;
+    }
+    header .hamburger-menu {
+        padding-right: 12px;
     }
 
-    .footer-container {
-        flex-direction: column; 
-        align-items: center;
-        text-align: center;
+    .logo img {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* ⭐️ CORRECCIÓN MAIN: Eliminamos el padding lateral para que el contenido esté más cerca del borde ⭐️ */
+    main {
+        padding: 25px 0; /* Eliminamos el padding lateral de main */
         gap: 25px;
     }
     
-    .footer-link-group {
+    /* Ajustamos el padding a las secciones internas */
+    .users-section {
+        padding: 0 12px;
+    }
+
+    /* Centramos el contenedor de la sección de login */
+    .login-section {
+        padding: 0 12px;
+    }
+    
+    /* Grid de usuarios: Mantiene 2 columnas en móvil */
+    .user-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px;
+    }
+
+    /* ⭐️ CORRECCIÓN FOOTER: Elimina el padding lateral para tocar los bordes ⭐️ */
+    footer {
+        padding: 15px 0; /* Solo padding vertical, 0 horizontal */
+    }
+
+    .footer-container {
+        /* Añadimos padding interno al contenedor para que el texto no se pegue al borde */
+        padding: 0 12px; 
+        flex-direction: column; 
         align-items: center;
-        min-width: auto; 
+        text-align: center;
+        gap: 15px; 
+    }
+    
+    .footer-container h4 {
+        font-size: 22px;
+        margin-bottom: 5px;
     }
 
     footer p, footer a {
-        font-size: 22px;
-    }
-
-    .footer-container h4 {
-        font-size: 26px;
-        margin-bottom: 8px;
+        font-size: 18px; 
     }
     
     .copyright {
+        font-size: 14px;
+        margin-top: 15px;
+        padding-top: 10px;
+    }
+}
+
+/* ----------------- MÓVIL EXTRA PEQUEÑO (MAX 500PX) ----------------- */
+@media (max-width: 500px) {
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .users-section h1 {
+        font-size: 40px;
+    }
+    
+    /* Forzar 2 columnas incluso en el más pequeño */
+    .user-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px;
+    }
+    
+    .login-section form {
+        padding: 20px 15px;
+    }
+
+    .login-section input {
         font-size: 18px;
-        margin-top: 20px;
+        padding: 10px;
     }
 }
