@@ -1,14 +1,14 @@
 /* ---------- VARIABLER ---------- */
 :root {
-    --bg-main: #f0ddbb; /* Huvudbakgrund */
+    --bg-main: #f0ddbb; /* Huvudbakgrund (Beige/Ljusbrun) */
     --bg-header: #8aa68a; /* Mörkgrön header */
     --bg-light: #e0d0a8; /* Ljusare beige för knappar/input-fält */
     --bg-box: #8aa68a; /* Mörkgrön för inloggningsrutan */
-    --accent: #e4c48a; /* Ljus orange/beige accentfärg */
+    --accent: #e4c48a; /* Ljus orange/beige accentfärg (Login-knapp) */
     --text-dark: #3c2f2f; /* Mörk text */
-    --border-radius-base: 14px; /* Standard hörnradie */
-    --border-radius-large: 18px; /* Större hörnradie för formulär */
-    --error-red: #e74c3c; /* Färg för felmeddelanden */
+    --border-radius-base: 14px; 
+    --border-radius-large: 18px; 
+    --error-red: #c96e6e; /* SUAVE: Tono suave de rojo para errores in-line */
 }
 
 /* ---------- GENERELT ---------- */
@@ -29,7 +29,7 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 12px 60px;
-    border-bottom: 2px solid var(--text-dark); /* Tydlig kantlinje */
+    border-bottom: 2px solid var(--text-dark); 
 }
 
 .logo img {
@@ -61,7 +61,7 @@ nav a {
 }
 
 nav a:hover {
-    background-color: #dbc994; /* Lätt hover-effekt */
+    background-color: #dbc994; 
     transform: translateY(-1px);
     box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.3);
 }
@@ -94,10 +94,8 @@ main {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-/* Rutnätsanpassning för att hantera variabelt antal användare */
 .user-grid {
     display: grid;
-    /* auto-fit skapar kolumner automatiskt, minmax säkerställer minsta storlek */
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
     gap: 25px;
     max-width: 500px;
@@ -110,7 +108,7 @@ main {
     overflow: hidden;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     border: 1px solid var(--text-dark);
-    cursor: pointer; /* Indikerar klickbarhet för snabbinloggning */
+    cursor: pointer; 
 }
 
 .user-card:hover {
@@ -151,26 +149,25 @@ main {
     border: 2px solid var(--text-dark);
 }
 
-/* Stil för generellt felmeddelande (inloggningsuppgifter eller välkomst) */
+/* Stil för generellt felmeddelande (Anpassad för att matcha temat) */
 #general-error {
     display: none; 
-    padding: 10px;
-    border-radius: 8px;
+    padding: 12px; 
+    border-radius: var(--border-radius-base); 
     text-align: center;
-    font-weight: 500;
+    font-weight: 600; 
     margin: -5px 0 10px 0; 
+    
+    /* Tema-anpassad design */
+    box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.3); 
+    border: 2px solid; 
+    transition: all 0.3s ease; 
 }
 
-/* Standardstil (grönt för välkomstmeddelanden) */
+/* Stil när meddelandet är aktivt (Färgerna sätts via inline JS) */
 #general-error.active {
     display: block;
-    background-color: #ddf0dd; 
-    color: #4a8a4d; 
-    border-color: #4a8a4d;
 }
-
-/* Används av JS för att visa rött vid felaktiga uppgifter */
-/* OBS: Den faktiska färgen sätts via inline-stil i JS för att hantera båda tillstånden */
 
 /* Container för Input + Label + Error */
 .form-group {
@@ -207,11 +204,11 @@ main {
     box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2), 0 0 5px rgba(228, 196, 138, 0.7);
 }
 
-/* Stil för in-line felmeddelanden (t.ex. tomt fält) */
+/* Stil för in-line felmeddelanden */
 .error-message {
     display: none; 
     font-size: 11px;
-    color: var(--error-red); 
+    color: var(--error-red); /* Använder den mjukare röda färgen från variabler */
     font-weight: 600;
     margin-top: 2px;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
