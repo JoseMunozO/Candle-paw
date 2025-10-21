@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CANDLE PAW - Skapa Konto</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Grape+Nuts&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css"> 
+    
+    <link rel="stylesheet" href="register.css"> 
+</head>
+<body>
+    
+    <header>
+        </header>
+
+    <main class="register-layout">
+        
+        <section class="register-section-container"> 
+            
+            <h1 class="register-title">Skapa ett Konto</h1>
+            <p class="brand-subtitle">Gå med i vår doftande familj!</p>
+
+            <form id="registerForm" class="login-form-card"> 
+                
+                <div class="form-group">
+                    <label for="name">Namn</label>
+                    <input type="text" id="name" name="name" placeholder="Förnamn och Efternamn" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-post</label>
+                    <input type="email" id="email" name="email" placeholder="din@epost.se" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Lösenord</label>
+                    <input type="password" id="password" name="password" placeholder="Min. 8 tecken" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password">Bekräfta Lösenord</label>
+                    <input type="password" id="confirm-password" name="confirm_password" placeholder="Upprepa lösenord" required>
+                </div>
+                
+                <div class="terms-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms" class="terms-label">Jag accepterar <a href="#" class="forgot">Användarvillkor</a> & <a href="#" class="forgot">Integritetspolicy</a></label>
+                </div>
+                
+                <button type="submit" class="login-btn register-button-override">SLUTFÖR REGISTRERING</button>
+                
+                <a href="login.html" class="forgot enlace-a-login">Har du redan ett konto? Logga In</a>
+            </form>
+        </section-container>
+    </main>
+
+    
+    <footer>
+        </footer>
+
+    
+    <script src="global.js"></script>
+</body>
+</html>

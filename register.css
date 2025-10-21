@@ -1,0 +1,151 @@
+/*
+==================================================
+  CANDLE PAW REGISTER CSS: AJUSTES DEFINITIVOS
+  (Garantiza que inputs y botones usen los estilos de style.css)
+==================================================
+*/
+
+/* 1. LAYOUT PRINCIPAL (Centrado estilo Figma) */
+.register-layout {
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    flex-direction: column;
+    padding: 60px 40px; 
+    min-height: calc(100vh - 200px); 
+    margin: auto; 
+}
+
+.register-section-container {
+    display: flex; 
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+    width: 100%;
+    max-width: 450px; 
+}
+
+/* 2. TÍTULOS */
+.register-title {
+    margin: 0;
+}
+.brand-subtitle {
+    margin: -5px 0 15px 0; 
+}
+
+/* 3. Estilo de la CAJA VERDE del formulario (Copia de .login-section form) */
+.login-form-card {
+    background-color: var(--bg-box); /* Verde oscuro */
+    border-radius: var(--border-radius-large);
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+    border: 2px solid var(--text-dark);
+    
+    width: 100%;
+    max-width: 400px; 
+    padding: 35px 40px; 
+    gap: 15px; 
+}
+
+/* ⭐️ 4. AJUSTES FINOS DE INPUTS (La Solución) ⭐️ */
+
+.login-form-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0px; 
+}
+
+/* Estilo para las etiquetas de los campos */
+.login-form-card .form-group label {
+    font-size: 20px; 
+    color: var(--bg-light); 
+    text-shadow: var(--text-stroke);
+    margin-bottom: 5px;
+    align-self: center; 
+    text-align: center;
+}
+
+/* ⭐️ CLAVE: Forzamos la aplicación de todos los estilos visuales de INPUTS 
+   (Forma, color y sombra) que estaban en .login-section input de style.css.
+*/
+.login-form-card input {
+    /* Forma y Color (Copiado de style.css) */
+    padding: 14px; 
+    border-radius: 8px; /* Forma redondeada */
+    font-family: "Grape Nuts", cursive; 
+    font-size: 24px; 
+    background-color: var(--bg-light); /* Fondo Beige Claro */
+    color: var(--text-dark); 
+    border: 2px solid var(--border-dark); /* Borde Oscuro */
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2); /* Sombra interna */
+    
+    /* Layout */
+    width: 100%; 
+    box-sizing: border-box; 
+    margin-bottom: 5px; 
+}
+
+/* Estilo de Placeholder (Copiado de style.css) */
+.login-form-card input::placeholder {
+    opacity: 1; 
+    font-style: normal; 
+    font-family: "Grape Nuts", cursive; 
+    font-size: 24px; 
+    color: var(--bg-light); /* Color del texto del placeholder */
+    text-shadow: var(--text-stroke); /* Contorno del placeholder */
+}
+
+/* 5. AJUSTES DEL BOTÓN (La Solución) */
+/* ⭐️ CLAVE: Forzamos el estilo del BOTÓN principal
+   (Color, sombra y texto) que estaba en .login-btn de style.css.
+*/
+.login-btn.register-button-override {
+    /* Color y Sombra (Copiado de style.css) */
+    background-color: var(--accent); /* Color Beige/Orange */
+    color: var(--text-dark); 
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.4); 
+    border: 2px solid var(--text-dark);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4); 
+    
+    /* Layout (Ajustado para la maqueta) */
+    padding: 18px 25px; 
+    border-radius: var(--border-radius-base); /* 14px */
+    margin-top: 15px;
+    margin-bottom: 5px;
+    width: 100%; 
+}
+
+/* 6. Enlace de Login Secundario */
+.enlace-a-login {
+    text-align: center;
+    text-decoration: none;
+    font-size: 20px; 
+    color: var(--bg-light); 
+    text-shadow: var(--text-stroke);
+    margin-top: 10px; 
+}
+
+/* 7. Checkbox y Términos */
+.terms-group {
+    display: flex;
+    align-items: center; 
+    gap: 10px;
+    padding: 5px 0; 
+    font-size: 18px; 
+}
+
+.terms-label {
+    color: var(--bg-light); 
+    text-shadow: var(--text-stroke);
+}
+
+
+/* Media Query para el layout de centrado en móvil */
+@media (max-width: 900px) {
+    .register-layout {
+        padding: 40px 20px; 
+        min-height: auto; 
+    }
+    .register-section-container {
+        max-width: 90%;
+    }
+}
