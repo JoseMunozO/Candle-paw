@@ -9,7 +9,7 @@ const USERS_DATA = [
 ];
 
 // --- 1. Definition av HTML-elementvariabler ---
-const loginForm = document.getElementById("loginForm");
+const loginForm = document.getElementById("loginForm"); 
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const createButton = document.getElementById("create-btn"); 
@@ -19,6 +19,7 @@ const userGridContainer = document.querySelector(".user-grid");
 const emailError = document.getElementById("email-error");
 const passwordError = document.getElementById("password-error");
 const generalError = document.getElementById("general-error"); 
+const formGroups = document.querySelectorAll('.form-group');
 
 
 // --- 2. Hjälpfunktioner ---
@@ -26,58 +27,66 @@ const generalError = document.getElementById("general-error");
 const displayError = (errorElement, message) => {
     if (errorElement) {
         errorElement.textContent = message;
+        const parentGroup = errorElement.closest('.form-group');
+
         if (message) {
             errorElement.classList.add('active'); 
+            if (parentGroup) parentGroup.classList.add('error-state');
         } else {
             errorElement.classList.remove('active'); 
+            if (parentGroup) parentGroup.classList.remove('error-state');
         }
     }
 };
 
 /**
- * Visar det generella felmeddelandet med mjukare färger (ajustado para bajo contraste).
+ * Visar det generella felmeddelandet con los estilos exactos de la maqueta.
+ * @param {string} message - Meddelandet att visa.
+ * @param {boolean} isSuccess - Sant si es un mensaje de bienvenida/éxito.
  */
-const displayGeneralError = (message) => {
+const displayGeneralError = (message, isSuccess = false) => {
     if (generalError) {
         generalError.textContent = message;
+        
         if (message) {
             generalError.classList.add('active'); 
-            
-            // ÉXITO (Välkommen) - Ajustado para ser más oscuro y armonizar con la caja verde oliva
-            generalError.style.backgroundColor = '#c2d1c2'; // Fondo verde oliva pálido
-            generalError.style.color = '#4a614a';           // Texto verde oliva oscuro
-            generalError.style.borderColor = '#4a614a';     // Borde verde oliva oscuro
-            generalError.style.boxShadow = '1px 1px 6px rgba(0, 0, 0, 0.15)'; 
 
-            // OM det är ett felmeddelande (rött) - Ajustado a coral suave
-            if (message.includes('felaktiga') || message.includes('incorrectos')) { 
-                generalError.style.backgroundColor = '#e0c189'; // Coral/Beige suave
-                generalError.style.color = '#6b4f4f';           // Texto marrón oscuro
-                generalError.style.borderColor = '#6b4f4f';     // Borde marrón oscuro
+            // ÉXITO (Välkommen): Fondo verde pálido, Borde verde oscuro
+            // Se usa 'message.includes' como fallback por si isSuccess no se pasa correctamente
+            if (isSuccess || message.includes('Välkommen tillbaka') || message.includes('lyckades')) {
+                generalError.classList.remove('error-message-style');
+                generalError.classList.add('success-message-style');
+            } 
+            // ERROR (Fel): Fondo rojo pálido, Borde marrón oscuro
+            else { 
+                generalError.classList.remove('success-message-style');
+                generalError.classList.add('error-message-style');
             }
         } else {
-            generalError.classList.remove('active'); 
+            generalError.classList.remove('active', 'success-message-style', 'error-message-style'); 
         }
     }
 };
-
-// --- 3. Användarlogikfunktioner ---
 
 const saveLastUser = (userId) => {
     localStorage.setItem('lastLoggedInUserId', userId);
 };
 
 const quickLogin = (email, name) => {
-    displayGeneralError(""); 
+    displayError(emailError, "");
+    displayError(passwordError, "");
     
     if (emailInput) {
         emailInput.value = email;
-        displayGeneralError(`Välkommen tillbaka, ${name}! Vänligen ange ditt lösenord.`);
         
+        // Limpiamos la contraseña y enfocamos el campo para que el usuario la introduzca.
         if(passwordInput) {
             passwordInput.value = ''; 
             passwordInput.focus();
         }
+
+        // Mostramos el mensaje de bienvenida
+        displayGeneralError(`Välkommen tillbaka, ${name}! Vänligen ange ditt lösenord.`, true);
     }
 };
 
@@ -96,50 +105,64 @@ const renderUserGrid = () => {
         }
     }
 
+    const ctaCard = userGridContainer.querySelector('.cta-card');
     userGridContainer.innerHTML = ''; 
 
-    usersToDisplay.forEach(user => {
+    usersToDisplay.slice(0, 4).forEach(user => { 
         const card = document.createElement('div');
         card.classList.add('user-card');
+        
+        const userImgSrc = user.img ? user.img : 'img/default.png'; 
         card.addEventListener('click', () => quickLogin(user.email, user.name));
 
         card.innerHTML = `
-            <img src="${user.img}" alt="${user.name}">
+            <img src="${userImgSrc}" alt="${user.name}">
             <p>${user.name}</p>
         `;
         userGridContainer.appendChild(card);
     });
+    
+    if (ctaCard) {
+        userGridContainer.appendChild(ctaCard);
+    }
+};
+
+const setupInputFocus = () => {
+    formGroups.forEach(group => {
+        const input = group.querySelector('input');
+        if (input) {
+            input.addEventListener('focus', () => {
+                group.classList.add('focused');
+            });
+            input.addEventListener('blur', () => {
+                group.classList.remove('focused');
+            });
+        }
+    });
 };
 
 
-// --- 4. Huvudinloggningslogik ---
-
+/**
+ * Maneja el evento de envío del formulario de inicio de sesión.
+ * Incluye la validación de campos y la verificación de credenciales.
+ */
 const handleLogin = (e) => {
-    // ⭐️ KRITISK RAD: Detta stoppar formuläret från att ladda om sidan!
     e.preventDefault(); 
     
-    console.log("Formulärhanteraren körs. Sidan ska INTE laddas om.");
-
-    if (!emailInput || !passwordInput) {
-        console.error("Fel: E-post- eller lösenordsfältet hittades inte.");
-        displayGeneralError("Ett internt fel uppstod. Kontrollera webbläsarkonsolen.");
-        return; 
-    }
-
-    const email = emailInput.value.trim();
-    const password = passwordInput.value.trim();
+    const email = emailInput ? emailInput.value.trim() : '';
+    const password = passwordInput ? passwordInput.value.trim() : '';
     let isValid = true; 
 
-    // 1. Rensa fel
+    // 1. Limpiar errores anteriores
     displayError(emailError, "");
     displayError(passwordError, "");
     displayGeneralError(""); 
 
-    // 2. Validering av fält (om de är tomma)
+    // 2. Validación de campos
     if (!email) {
         displayError(emailError, "E-postadressen är obligatorisk.");
         isValid = false;
-    } else if (!emailInput.checkValidity()) {
+    } else if (!email.includes('@') || !email.includes('.')) { 
          displayError(emailError, "Ange ett giltigt e-postformat.");
          isValid = false;
     }
@@ -149,22 +172,24 @@ const handleLogin = (e) => {
         isValid = false;
     }
 
-    // 3. Simulerad Autentisering (om valideringen lyckas)
+    // 3. Autenticación y manejo de errores generales
     if (isValid) {
+        // Busca al usuario que coincida con email Y contraseña en la data simulada
         const foundUser = USERS_DATA.find(u => u.email === email && u.pass === password);
 
         if (foundUser) {
-            // Framgång
+            // ÉXITO
             saveLastUser(foundUser.id);
             renderUserGrid(); 
-            alert(`Välkommen tillbaka, ${foundUser.name}!`); // Eller omdirigera
-        } else {
-            // Felaktiga inloggningsuppgifter (Visar det mjuka röda felmeddelandet i rutan)
-            console.warn("Inloggning misslyckades: Felaktiga uppgifter.");
-            displayGeneralError("Användare eller lösenord är felaktiga. Vänligen försök igen.");
+            displayGeneralError(`Inloggning lyckades! Välkommen till CANDLE PAW, ${foundUser.name}.`, true); 
             
-            // Rensa lösenordsfältet efter ett misslyckat försök
+            // Limpiar inputs después del éxito
+            emailInput.value = '';
             passwordInput.value = '';
+        } else {
+            // ERROR: Credenciales incorrectas
+            displayGeneralError("Användare eller lösenord är felaktiga. Vänligen försök igen."); 
+            passwordInput.value = ''; // Se recomienda limpiar solo la contraseña por seguridad
         }
     }
 };
@@ -174,16 +199,16 @@ const redirectToCreateAccount = () => {
 };
 
 
-// --- 5. Initialisering och Eventlyssnare ---
+// --- 6. Initialisering y Eventlyssnare ---
 
-document.addEventListener('DOMContentLoaded', renderUserGrid);
+document.addEventListener('DOMContentLoaded', () => {
+    displayGeneralError(""); 
+    renderUserGrid();
+    setupInputFocus();
+});
 
-// Lägg till eventlyssnaren PÅ FORMULÄRET
 if (loginForm) {
     loginForm.addEventListener("submit", handleLogin);
-    console.log("Eventlyssnare för 'submit' på #loginForm är aktiverad.");
-} else {
-    console.error("KRITISKT FEL: Kunde inte hitta elementet med ID 'loginForm'. Kontrollera din HTML.");
 }
 
 if (createButton) {

@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Candle Paw - Logga In</title>
+    <title>CANDLE PAW - Login</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Grape+Nuts&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div class="logo">
-            <a href="#"> 
-                <img src="img/logo.png" alt="Candle Paw Logotyp">
-            </a>
+            <img src="your-logo.png" alt="CANDLE PAW Logo"> 
         </div>
         <nav>
             <ul>
@@ -24,44 +27,38 @@
     </header>
 
     <main>
+        
         <section class="users-section">
             <h1>CANDLE PAW</h1>
+            <p class="brand-subtitle">Välkommen till vår doftande familj. Logga in för att bli en del av gemenskapen!</p>
+            
             <div class="user-grid">
+                <div class="user-card cta-card">
+                    <p>Bli en del av oss! Logga in nu!</p>
                 </div>
+            </div>
+            
         </section>
 
+        
         <section class="login-section">
-            <form id="loginForm" method="POST">
+            <form id="loginForm"> 
+                <div id="general-error" class="error-style"></div>
                 
-                <p class="general-error-message" id="general-error"></p> 
-
                 <div class="form-group">
                     <label for="email">E-post eller Telefonnummer</label>
-                    <input 
-                        type="email" 
-                        id="email" 
-                        name="email" 
-                        placeholder="exempel@email.com" 
-                        required
-                        autocomplete="username"
-                    >
-                    <span class="error-message" id="email-error"></span> 
+                    <input type="email" id="email" name="email" placeholder="alice@example.com" required>
+                    <p class="error-message" id="email-error"></p> 
                 </div>
-
+                
                 <div class="form-group">
                     <label for="password">Lösenord</label>
-                    <input 
-                        type="password" 
-                        id="password" 
-                        name="password" 
-                        placeholder="Lösenord" 
-                        required
-                        autocomplete="current-password"
-                    >
-                    <span class="error-message" id="password-error"></span>
+                    <input type="password" id="password" name="password" placeholder="Password" required>
+                    <p class="error-message" id="password-error"></p>
                 </div>
-
+                
                 <button type="submit" class="login-btn">LOGGA IN</button>
+                
                 <a href="#" class="forgot">GLÖMT LÖSENORD?</a>
                 
                 <button type="button" class="create-btn" id="create-btn">SKAPA NYTT KONTO</button>
@@ -69,20 +66,50 @@
         </section>
     </main>
 
+    
     <footer>
         <div class="footer-container">
-            <div class="contact">
-                <p>📞 +46 701234567</p>
-                <p>📧 info@candlepaw.se</p>
+            
+            <div class="contact footer-link-group">
+                <h4>Kontakt & Support</h4>
+                <p>hej@candlepaw.se</p>
+                <p>+46 123 456 789</p>
+                <p>Mån-Fre: 9:00 - 17:00</p>
             </div>
-            <div class="socials">
-                <a href="#"><img src="img/instagram.svg" alt="Instagram"></a>
-                <a href="#"><img src="img/twitter.svg" alt="Twitter"></a>
-                <a href="#"><img src="img/facebook.svg" alt="Facebook"></a>
+            
+            <div class="footer-link-group">
+                <h4>Snabbnavigering</h4>
+                <a href="#">Hem</a>
+                <a href="#">Blogg</a>
+                <a href="#">Butik</a>
+                <a href="#">FAQ</a>
             </div>
+            
+            <div class="footer-link-group">
+                <h4>Juridisk Info</h4>
+                <a href="#">Användarvillkor</a>
+                <a href="#">Integritetspolicy</a>
+                <a href="#">Cookiepolicy</a>
+                <a href="#">Retur & Frakt</a>
+            </div>
+            
+            <div class="footer-link-group">
+                <h4>Följ Oss</h4>
+                <div class="socials">
+                    <a href="#"><img src="instagram-icon.png" alt="Instagram"></a>
+                    <a href="#"><img src="facebook-icon.png" alt="Facebook"></a>
+                    <a href="#"><img src="pinterest-icon.png" alt="Pinterest"></a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 CANDLE PAW. Handgjort med kärlek. Alla rättigheter reserverade.</p>
+            </div>
+            
         </div>
     </footer>
 
-    <script src="login.js"></script> 
+    
+    <script src="login.js"></script>
 </body>
 </html>
