@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CANDLE PAW - Login</title>
+    <title>CANDLE PAW - Logga In</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +14,14 @@
 <body>
     <header>
         <div class="logo">
-            <img src="your-logo.png" alt="CANDLE PAW Logo"> 
+            <a href="home.html" title="Ir a la página principal de CANDLE PAW">
+                <img src="your-logo.png" alt="CANDLE PAW Logo"> 
+            </a>
         </div>
-        <nav>
+        
+        <div class="hamburger-menu" id="hamburger">☰</div>
+
+        <nav id="main-nav">
             <ul>
                 <li><a href="#">Hem</a></li>
                 <li><a href="#">Blogg</a></li>
@@ -42,13 +47,13 @@
 
         
         <section class="login-section">
-            <form id="loginForm"> 
-                <div id="general-error" class="error-style"></div>
+            <form id="loginForm">
+                <div id="general-error" class="error-message-style"></div> 
                 
                 <div class="form-group">
                     <label for="email">E-post eller Telefonnummer</label>
                     <input type="email" id="email" name="email" placeholder="alice@example.com" required>
-                    <p class="error-message" id="email-error"></p> 
+                    <p class="error-message" id="email-error"></p>
                 </div>
                 
                 <div class="form-group">
@@ -102,14 +107,12 @@
                 </div>
             </div>
             
-            <div class="copyright">
-                <p>&copy; 2025 CANDLE PAW. Handgjort med kärlek. Alla rättigheter reserverade.</p>
-            </div>
-            
         </div>
+        <p class="copyright">&copy; 2025 CANDLE PAW. Handgjort med kärlek. Alla rättigheter reserverade.</p>
     </footer>
 
     
-    <script src="login.js"></script>
+    <script src="global.js"></script>
+    <script src="login.js"></script> 
 </body>
 </html>
