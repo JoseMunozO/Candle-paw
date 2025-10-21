@@ -1,5 +1,4 @@
-// --- SIMULERAD DATA: Lista över användare i din applikation ---
-// Lägg till fler användare här. CSS:en anpassar sig automatiskt.
+// --- SIMULERAD DATA: Lista över användare (Mock Data) ---
 const USERS_DATA = [
     { id: 'user1', email: 'alice@example.com', name: 'Alice', img: 'img/user1.png', pass: 'pass1' },
     { id: 'user2', email: 'bob@example.com', name: 'Bob', img: 'img/user2.png', pass: 'pass2' },
@@ -9,7 +8,7 @@ const USERS_DATA = [
     { id: 'user6', email: 'frank@example.com', name: 'Frank', img: 'img/user6.png', pass: 'pass6' }
 ];
 
-// --- 1. Definition av HTML-elementvariabler (Konstanter) ---
+// --- 1. Definition av HTML-elementvariabler ---
 const loginForm = document.getElementById("loginForm");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
@@ -19,7 +18,7 @@ const userGridContainer = document.querySelector(".user-grid");
 // Element för att visa fel
 const emailError = document.getElementById("email-error");
 const passwordError = document.getElementById("password-error");
-const generalError = document.getElementById("general-error"); // Fel för inloggningsuppgifter
+const generalError = document.getElementById("general-error"); 
 
 
 // --- 2. Hjälpfunktioner ---
@@ -47,16 +46,16 @@ const displayGeneralError = (message) => {
         if (message) {
             generalError.classList.add('active'); 
             
-            // Standardstil för Välkomstmeddelande (grön)
+            // Standardstil (Grönt för välkomstmeddelanden)
             generalError.style.backgroundColor = '#ddf0dd'; 
             generalError.style.color = '#4a8a4d';
             generalError.style.borderColor = '#4a8a4d';
 
             // Om det är ett felmeddelande (rött)
-            if (message.includes('felaktiga') || message.includes('incorrectos')) { // Kollar även spansk text för säkerhets skull
+            if (message.includes('felaktiga') || message.includes('incorrectos')) { 
                 generalError.style.backgroundColor = '#fdd';
-                generalError.style.color = 'var(--error-red)';
-                generalError.style.borderColor = 'var(--error-red)';
+                generalError.style.color = '#e74c3c'; 
+                generalError.style.borderColor = '#e74c3c';
             }
         } else {
             generalError.classList.remove('active'); 
@@ -75,20 +74,14 @@ const saveLastUser = (userId) => {
 
 /**
  * Initierar snabbinloggning när användarkortet klickas.
- * Fyller i e-postfältet och fokuserar på lösenordsfältet.
  */
 const quickLogin = (email, name) => {
-    // 1. Rensa eventuella gamla fel
     displayGeneralError(""); 
     
     if (emailInput) {
-        // 2. Fyll i e-postfältet
         emailInput.value = email;
-        
-        // 3. Visa ett välkomstmeddelande
         displayGeneralError(`Välkommen tillbaka, ${name}! Vänligen ange ditt lösenord.`);
         
-        // 4. Fokusera på lösenordsfältet
         if(passwordInput) {
             passwordInput.value = ''; // Rensa lösenord för säkerhets skull
             passwordInput.focus();
@@ -104,10 +97,9 @@ const renderUserGrid = () => {
 
     const lastUserId = localStorage.getItem('lastLoggedInUserId');
     
-    // 1. Skapa en kopia av datan
     let usersToDisplay = [...USERS_DATA];
     
-    // 2. Flytta den senast inloggade användaren till början
+    // Logik för att flytta den senast inloggade användaren till början
     if (lastUserId) {
         const lastUserIndex = usersToDisplay.findIndex(u => u.id === lastUserId);
         if (lastUserIndex !== -1) {
@@ -116,14 +108,11 @@ const renderUserGrid = () => {
         }
     }
 
-    // 3. Rendera listan
     userGridContainer.innerHTML = ''; // Rensa befintligt innehåll
 
     usersToDisplay.forEach(user => {
         const card = document.createElement('div');
         card.classList.add('user-card');
-        
-        // Tilldela snabbinloggningsfunktionen vid klick
         card.addEventListener('click', () => quickLogin(user.email, user.name));
 
         card.innerHTML = `
@@ -138,6 +127,7 @@ const renderUserGrid = () => {
 // --- 4. Huvudinloggningslogik ---
 
 const handleLogin = (e) => {
+    // ⭐️ VIKTIGT: Stoppar formuläret från att skickas på det traditionella sättet och ladda om sidan
     e.preventDefault(); 
     
     const email = emailInput ? emailInput.value.trim() : '';
@@ -149,7 +139,7 @@ const handleLogin = (e) => {
     displayError(passwordError, "");
     displayGeneralError(""); 
 
-    // 2. Validering av tomma fält/format
+    // 2. Validering av fält
     if (!email) {
         displayError(emailError, "E-postadressen är obligatorisk.");
         isValid = false;
@@ -163,24 +153,18 @@ const handleLogin = (e) => {
         isValid = false;
     }
 
-    // 3. Simulerad Inloggningskontroll
+    // 3. Simulerad Autentisering
     if (isValid) {
-        // Hitta användaren i den simulerade datan
         const foundUser = USERS_DATA.find(u => u.email === email && u.pass === password);
 
         if (foundUser) {
             // Framgång
-            console.log(`[INLOGGNING LYCKADES] Autentiserar användare: ${email}`);
-            
-            // ⭐️ SPARA ANVÄNDAREN och UPPDATERA RUTNÄTET
             saveLastUser(foundUser.id);
             renderUserGrid(); 
-            
             alert(`Välkommen tillbaka, ${foundUser.name}!`); 
             // I en riktig app: window.location.href = '/dashboard';
         } else {
-            // Felaktiga inloggningsuppgifter
-            console.error("Inloggning misslyckades: Felaktiga uppgifter.");
+            // Felaktiga inloggningsuppgifter (Visar det röda felmeddelandet)
             displayGeneralError("Användare eller lösenord är felaktiga. Vänligen försök igen.");
             
             if(passwordInput) {
@@ -191,20 +175,21 @@ const handleLogin = (e) => {
 };
 
 const redirectToCreateAccount = () => {
-    console.log("Omdirigerar till /registrering...");
     alert("Omdirigerar till sidan för att skapa konto..."); 
 };
 
 
-// --- 5. Initialisering ---
+// --- 5. Initialisering och Eventlyssnare ---
 
 // Se till att rutnätet renderas när sidan laddas
 document.addEventListener('DOMContentLoaded', renderUserGrid);
 
-
-// --- 6. Eventlyssnare ---
+// Lägg till eventlyssnaren på formuläret för att hantera submit
 if (loginForm) {
     loginForm.addEventListener("submit", handleLogin);
+} else {
+    // Felsökningsmeddelande om ID inte hittas (syns i webbläsarkonsolen)
+    console.error("FEL: Kunde inte hitta elementet med ID 'loginForm'. Kontrollera din HTML.");
 }
 
 if (createButton) {

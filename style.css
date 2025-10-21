@@ -169,12 +169,8 @@ main {
     border-color: #4a8a4d;
 }
 
-/* Stil för felaktiga inloggningsuppgifter (rött) */
-#general-error.active[style*="fdd"] {
-    background-color: #fdd;
-    color: var(--error-red);
-    border-color: var(--error-red);
-}
+/* Används av JS för att visa rött vid felaktiga uppgifter */
+/* OBS: Den faktiska färgen sätts via inline-stil i JS för att hantera båda tillstånden */
 
 /* Container för Input + Label + Error */
 .form-group {
