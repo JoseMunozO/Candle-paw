@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candle Paw - Login</title> 
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="#"> 
+                <img src="img/logo.png" alt="Candle Paw Logo">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Store</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="users-section">
+            <h1>CANDLE PAW</h1>
+            <div class="user-grid">
+                <div class="user-card"><img src="img/user1.png" alt="User 1"><p>User 1</p></div>
+                <div class="user-card"><img src="img/user2.png" alt="User 2"><p>User 2</p></div>
+                <div class="user-card"><img src="img/user3.png" alt="User 3"><p>User 3</p></div>
+                <div class="user-card"><img src="img/user4.png" alt="User 4"><p>User 4</p></div>
+            </div>
+        </section>
+
+        <section class="login-section">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email or Phone Number</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="ejemplo@email.com" 
+                        required
+                        autocomplete="username"
+                    >
+                    <span class="error-message" id="email-error"></span> 
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Password" 
+                        required
+                        autocomplete="current-password"
+                    >
+                    <span class="error-message" id="password-error"></span>
+                </div>
+
+                <button type="submit" class="login-btn">LOG IN</button>
+                <a href="#" class="forgot">FORGOT PASSWORD?</a>
+                <button type="button" class="create-btn" id="create-btn">CREATE NEW ACCOUNT</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="contact">
+                <p>📞 +46 701234567</p>
+                <p>📧 info@candlepaw.se</p>
+            </div>
+            <div class="socials">
+                <a href="#"><img src="img/instagram.svg" alt="Instagram"></a>
+                <a href="#"><img src="img/twitter.svg" alt="Twitter"></a>
+                <a href="#"><img src="img/facebook.svg" alt="Facebook"></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script> 
+</body>
+</html>
