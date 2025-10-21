@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CANDLE PAW - Login</title>
     
-<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Grape+Nuts&display=swap" rel="stylesheet">
     
-<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
@@ -33,39 +33,22 @@
             <p class="brand-subtitle">Välkommen till vår doftande familj. Logga in för att bli en del av gemenskapen!</p>
             
             <div class="user-grid">
-                <div class="user-card">
-                    <img src="user1.jpg" alt="Alice">
-                    <p>Alice</p>
-                </div>
-                <div class="user-card">
-                    <img src="user2.jpg" alt="Bob">
-                    <p>Bob</p>
-                </div>
-                <div class="user-card">
-                    <img src="user3.jpg" alt="Carl">
-                    <p>Carl</p>
-                </div>
-                <div class="user-card">
-                    <img src="user4.jpg" alt="David">
-                    <p>David</p>
-                </div>
                 <div class="user-card cta-card">
                     <p>Bli en del av oss! Logga in nu!</p>
                 </div>
-                
             </div>
             
         </section>
 
         
         <section class="login-section">
-            <form id="login-form">
-                <div id="general-error" class="error-style">Välkommen tillbaka, Alice! Vänligen ange ditt lösenord.</div>
+            <form id="loginForm"> 
+                <div id="general-error" class="error-style"></div>
                 
                 <div class="form-group">
-                    <label for="username">E-post eller Telefonnummer</label>
-                    <input type="text" id="username" name="username" placeholder="alice@example.com" required>
-                    <p class="error-message" id="username-error"></p>
+                    <label for="email">E-post eller Telefonnummer</label>
+                    <input type="email" id="email" name="email" placeholder="alice@example.com" required>
+                    <p class="error-message" id="email-error"></p> 
                 </div>
                 
                 <div class="form-group">
@@ -78,7 +61,7 @@
                 
                 <a href="#" class="forgot">GLÖMT LÖSENORD?</a>
                 
-                <button type="button" class="create-btn">SKAPA NYTT KONTO</button>
+                <button type="button" class="create-btn" id="create-btn">SKAPA NYTT KONTO</button>
             </form>
         </section>
     </main>
@@ -111,8 +94,8 @@
             </div>
             
             <div class="footer-link-group">
-                 <h4>Följ Oss</h4>
-                 <div class="socials">
+                <h4>Följ Oss</h4>
+                <div class="socials">
                     <a href="#"><img src="instagram-icon.png" alt="Instagram"></a>
                     <a href="#"><img src="facebook-icon.png" alt="Facebook"></a>
                     <a href="#"><img src="pinterest-icon.png" alt="Pinterest"></a>
