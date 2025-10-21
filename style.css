@@ -1,231 +1,337 @@
 /* ---------- VARIABLES ---------- */
 :root {
-  --bg-main: #f0ddbb;
-  --bg-header: #a6b48a;
-  --bg-light: #f1e0b5;
-  --bg-box: #9c9f7a;
-  --accent: #f1d7a4;
-  --text-dark: #3c2f2f;
-  --border-radius: 14px;
+    --bg-main: #f0ddbb; /* Fondo principal (similar al beige de la imagen) */
+    --bg-header: #8aa68a; /* Verde oscuro del header */
+    --bg-light: #e0d0a8; /* Un beige más claro para botones/fondos de nav */
+    --bg-box: #8aa68a; /* Verde oscuro para el cuadro de login */
+    --accent: #e4c48a; /* Naranja/beige claro para el botón de login */
+    --text-dark: #3c2f2f; /* Texto oscuro */
+    --border-radius-base: 14px; /* Radio de borde base */
+    --border-radius-large: 18px; /* Radio de borde para el formulario de login */
+    --error-red: #e74c3c; /* Color para mensajes de error */
 }
 
 /* ---------- GENERAL ---------- */
 body {
-  margin: 0;
-  font-family: "Poppins", sans-serif;
-  background-color: var(--bg-main);
-  color: var(--text-dark);
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 /* ---------- HEADER ---------- */
 header {
-  background-color: var(--bg-header);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 60px;
-  border-bottom: 2px solid var(--text-dark);
+    background-color: var(--bg-header);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 60px;
+    border-bottom: 2px solid var(--text-dark); /* Borde más oscuro como en la imagen */
 }
 
 .logo img {
-  width: 65px;
-  height: 65px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%; /* Si el logo es circular, como en la imagen */
+    border: 2px solid var(--text-dark); /* Borde alrededor del logo */
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* Sombra para el logo */
 }
 
 nav ul {
-  list-style: none;
-  display: flex;
-  gap: 25px;
-  margin: 0;
-  padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
 }
 
 nav a {
-  text-decoration: none;
-  background-color: var(--bg-light);
-  padding: 8px 22px;
-  border-radius: 25px;
-  color: var(--text-dark);
-  font-weight: 500;
-  transition: all 0.3s ease;
+    text-decoration: none;
+    background-color: var(--bg-light); /* Fondo más claro para los botones de nav */
+    padding: 8px 22px;
+    border-radius: 25px; /* Bordes redondeados */
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid var(--text-dark); /* Borde ligero como en la imagen */
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2); /* Sombra sutil para botones de nav */
 }
 
 nav a:hover {
-  background-color: #dbc994;
+    background-color: #dbc994; /* Color de hover similar al original */
+    transform: translateY(-1px); /* Ligero efecto al pasar el ratón */
+    box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.3);
 }
 
 /* ---------- MAIN ---------- */
 main {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 400px;
-  align-items: center;
-  justify-content: center;
-  gap: 60px;
-  padding: 60px 80px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 60px 80px;
 }
 
 /* ---------- LEFT SIDE (TITLE + USERS) ---------- */
 .users-section {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
 }
 
 .users-section h1 {
-  font-family: "Brush Script MT", cursive;
-  font-size: 50px;
-  letter-spacing: 1px;
-  margin: 0;
-  color: var(--text-dark);
+    font-family: "Brush Script MT", cursive; /* Mantiene la fuente, pero considera una web font */
+    font-size: 55px; /* Un poco más grande como en la imagen */
+    letter-spacing: 2px; /* Más espaciado entre letras */
+    margin: 0;
+    color: var(--text-dark);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Sombra de texto sutil */
 }
 
 .user-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 25px;
-  max-width: 500px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 25px;
+    max-width: 500px;
 }
 
 .user-card {
-  background-color: #fff8e6;
-  border-radius: var(--border-radius);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: #fff8e6; /* Fondo más claro */
+    border-radius: var(--border-radius-base);
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--text-dark); /* Borde delgado para las tarjetas */
 }
 
 .user-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
 .user-card img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--text-dark); /* Borde entre imagen y texto */
 }
 
 .user-card p {
-  text-align: center;
-  padding: 10px;
-  font-weight: 600;
+    text-align: center;
+    padding: 10px;
+    font-weight: 600;
 }
 
 /* ---------- LOGIN SECTION ---------- */
 .login-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .login-section form {
-  background-color: var(--bg-box);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 40px 35px;
-  border-radius: 18px;
-  width: 100%;
-  max-width: 350px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    background-color: var(--bg-box); /* Fondo verde oscuro del formulario */
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Ajuste el espacio entre elementos del formulario */
+    padding: 40px 35px;
+    border-radius: var(--border-radius-large); /* Borde más redondeado */
+    width: 100%;
+    max-width: 350px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4); /* Sombra más fuerte y visible */
+    border: 2px solid var(--text-dark); /* Borde oscuro como en la imagen */
+}
+
+/* NUEVA ESTRUCTURA: Contenedor para Input + Label + Error */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px; /* Espacio entre label, input y error */
+}
+
+.login-section label {
+    font-size: 14px; /* Un poco más grande para las etiquetas */
+    font-weight: 500;
+    color: var(--bg-light); /* Color más claro para las etiquetas */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); /* Sombra para el texto del label */
 }
 
 .login-section input {
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  outline: none;
-  font-size: 14px;
+    padding: 12px;
+    border: none; /* Quitamos el borde por defecto */
+    border-radius: 8px; /* Bordes redondeados para inputs */
+    outline: none;
+    font-size: 14px;
+    background-color: var(--bg-light); /* Fondo claro para inputs */
+    color: var(--text-dark);
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2); /* Sombra interior para "hundir" el input */
+    border: 1px solid var(--text-dark); /* Borde ligero como en la imagen */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-section input::placeholder {
+    color: #5a4b4b; /* Color del placeholder para que se vea como en la imagen */
+}
+
+.login-section input:focus {
+    border-color: var(--accent); /* Resalta el borde al enfocar */
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2), 0 0 5px rgba(228, 196, 138, 0.7); /* Sombra externa sutil al enfocar */
+}
+
+/* REGLAS PARA EL MANEJO DE ERRORES DEL JS */
+.error-message {
+    display: none; /* Oculto por defecto */
+    font-size: 11px;
+    color: var(--error-red); /* Color de error */
+    font-weight: 600;
+    margin-top: 2px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* Sombra para el texto de error */
+}
+
+.error-message.active {
+    display: block; /* Muestra el mensaje cuando JS lo activa */
+}
+
+/* Opcional: Resaltar el input que tiene el error */
+.form-group:has(.error-message.active) input {
+    border-color: var(--error-red);
 }
 
 .login-btn {
-  background-color: var(--accent);
-  border: none;
-  border-radius: 10px;
-  padding: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background 0.3s ease;
+    background-color: var(--accent); /* Color principal del botón de login */
+    border: 2px solid var(--text-dark); /* Borde más pronunciado */
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3); /* Sombra para el botón */
+    margin-top: 15px; /* Espacio superior */
+    color: var(--text-dark); /* Color de texto del botón */
 }
 
 .login-btn:hover {
-  background-color: #e0c189;
+    background-color: #e0c189; /* Color de hover */
+    transform: translateY(-2px); /* Efecto de "levantar" */
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
 }
 
 .forgot {
-  text-align: center;
-  font-size: 12px;
-  color: var(--text-dark);
-  text-decoration: none;
-  margin-top: 5px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--bg-light); /* Color más claro para el texto de "Olvidó Contraseña" */
+    text-decoration: none;
+    margin-top: 8px; /* Ajuste de margen */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.forgot:hover {
+    text-decoration: underline;
 }
 
 .create-btn {
-  background-color: var(--bg-light);
-  border: 1px solid var(--text-dark);
-  border-radius: 10px;
-  padding: 10px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s ease;
+    background-color: var(--bg-light); /* Color más claro para el botón de crear cuenta */
+    border: 2px solid var(--text-dark); /* Borde más pronunciado */
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3); /* Sombra para el botón */
+    margin-top: 25px; /* Más espacio superior como en la imagen */
+    color: var(--text-dark);
 }
 
 .create-btn:hover {
-  background-color: #e9d7a5;
+    background-color: #e9d7a5;
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
 }
 
 /* ---------- FOOTER ---------- */
 footer {
-  background-color: var(--bg-light);
-  border-top: 2px solid var(--text-dark);
-  padding: 20px 60px;
+    background-color: var(--bg-header); /* Fondo verde oscuro como el header */
+    border-top: 2px solid var(--text-dark);
+    padding: 20px 60px;
+    color: var(--bg-light); /* Texto del footer más claro */
+}
+
+footer p {
+    margin: 0;
+    color: var(--bg-light); /* Asegura que el texto del p sea claro */
+}
+
+footer a {
+    color: var(--bg-light); /* Color de los enlaces en el footer */
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
 }
 
 .footer-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 .contact {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
 .socials {
-  display: flex;
-  gap: 15px;
+    display: flex;
+    gap: 15px;
 }
 
 .socials img {
-  width: 22px;
-  height: 22px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    filter: brightness(1.2); /* Hacer las imágenes de iconos un poco más brillantes si son oscuras */
 }
 
 .socials img:hover {
-  transform: scale(1.1);
+    transform: scale(1.1);
 }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 900px) {
-  main {
-    grid-template-columns: 1fr;
-    padding: 40px;
-    gap: 40px;
-  }
+    header {
+        padding: 12px 20px;
+    }
 
-  .users-section {
-    align-items: center;
-    text-align: center;
-  }
+    main {
+        grid-template-columns: 1fr;
+        padding: 40px;
+        gap: 40px;
+    }
+
+    .users-section {
+        align-items: center;
+        text-align: center;
+    }
+
+    .user-grid {
+        max-width: 100%;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Ajuste para móviles */
+        justify-items: center; /* Centrar las tarjetas en móvil */
+    }
+
+    .login-section form {
+        max-width: 90%; /* Ajuste para el formulario en móvil */
+        padding: 30px 25px;
+    }
 }
