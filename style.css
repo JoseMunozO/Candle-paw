@@ -1,17 +1,17 @@
-/* ---------- VARIABLES ---------- */
+/* ---------- VARIABLER ---------- */
 :root {
-    --bg-main: #f0ddbb; /* Fondo principal (similar al beige de la imagen) */
-    --bg-header: #8aa68a; /* Verde oscuro del header */
-    --bg-light: #e0d0a8; /* Un beige más claro para botones/fondos de nav */
-    --bg-box: #8aa68a; /* Verde oscuro para el cuadro de login */
-    --accent: #e4c48a; /* Naranja/beige claro para el botón de login */
-    --text-dark: #3c2f2f; /* Texto oscuro */
-    --border-radius-base: 14px; /* Radio de borde base */
-    --border-radius-large: 18px; /* Radio de borde para el formulario de login */
-    --error-red: #e74c3c; /* Color para mensajes de error */
+    --bg-main: #f0ddbb; /* Huvudbakgrund */
+    --bg-header: #8aa68a; /* Mörkgrön header */
+    --bg-light: #e0d0a8; /* Ljusare beige för knappar/input-fält */
+    --bg-box: #8aa68a; /* Mörkgrön för inloggningsrutan */
+    --accent: #e4c48a; /* Ljus orange/beige accentfärg */
+    --text-dark: #3c2f2f; /* Mörk text */
+    --border-radius-base: 14px; /* Standard hörnradie */
+    --border-radius-large: 18px; /* Större hörnradie för formulär */
+    --error-red: #e74c3c; /* Färg för felmeddelanden */
 }
 
-/* ---------- GENERAL ---------- */
+/* ---------- GENERELT ---------- */
 body {
     margin: 0;
     font-family: "Poppins", sans-serif;
@@ -29,15 +29,15 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 12px 60px;
-    border-bottom: 2px solid var(--text-dark); /* Borde más oscuro como en la imagen */
+    border-bottom: 2px solid var(--text-dark); /* Tydlig kantlinje */
 }
 
 .logo img {
     width: 65px;
     height: 65px;
-    border-radius: 50%; /* Si el logo es circular, como en la imagen */
-    border: 2px solid var(--text-dark); /* Borde alrededor del logo */
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* Sombra para el logo */
+    border-radius: 50%;
+    border: 2px solid var(--text-dark);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 nav ul {
@@ -50,23 +50,23 @@ nav ul {
 
 nav a {
     text-decoration: none;
-    background-color: var(--bg-light); /* Fondo más claro para los botones de nav */
+    background-color: var(--bg-light);
     padding: 8px 22px;
-    border-radius: 25px; /* Bordes redondeados */
+    border-radius: 25px;
     color: var(--text-dark);
     font-weight: 500;
     transition: all 0.3s ease;
-    border: 1px solid var(--text-dark); /* Borde ligero como en la imagen */
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2); /* Sombra sutil para botones de nav */
+    border: 1px solid var(--text-dark);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
 }
 
 nav a:hover {
-    background-color: #dbc994; /* Color de hover similar al original */
-    transform: translateY(-1px); /* Ligero efecto al pasar el ratón */
+    background-color: #dbc994; /* Lätt hover-effekt */
+    transform: translateY(-1px);
     box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.3);
 }
 
-/* ---------- MAIN ---------- */
+/* ---------- HUVUDINNEHÅLL (MAIN) ---------- */
 main {
     flex: 1;
     display: grid;
@@ -77,7 +77,7 @@ main {
     padding: 60px 80px;
 }
 
-/* ---------- LEFT SIDE (TITLE + USERS) ---------- */
+/* ---------- VÄNSTER SIDA (TITEL + ANVÄNDARE) ---------- */
 .users-section {
     display: flex;
     flex-direction: column;
@@ -86,40 +86,43 @@ main {
 }
 
 .users-section h1 {
-    font-family: "Brush Script MT", cursive; /* Mantiene la fuente, pero considera una web font */
-    font-size: 55px; /* Un poco más grande como en la imagen */
-    letter-spacing: 2px; /* Más espaciado entre letras */
+    font-family: "Brush Script MT", cursive;
+    font-size: 55px;
+    letter-spacing: 2px;
     margin: 0;
     color: var(--text-dark);
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Sombra de texto sutil */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
+/* Rutnätsanpassning för att hantera variabelt antal användare */
 .user-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    /* auto-fit skapar kolumner automatiskt, minmax säkerställer minsta storlek */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
     gap: 25px;
     max-width: 500px;
 }
 
 .user-card {
-    background-color: #fff8e6; /* Fondo más claro */
+    background-color: #fff8e6;
     border-radius: var(--border-radius-base);
-    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
     overflow: hidden;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    border: 1px solid var(--text-dark); /* Borde delgado para las tarjetas */
+    border: 1px solid var(--text-dark);
+    cursor: pointer; /* Indikerar klickbarhet för snabbinloggning */
 }
 
 .user-card:hover {
-    transform: translateY(-4px);
+    transform: scale(1.05) translateY(-4px); 
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
 .user-card img {
     width: 100%;
-    height: 160px;
+    height: 140px; 
     object-fit: cover;
-    border-bottom: 1px solid var(--text-dark); /* Borde entre imagen y texto */
+    border-bottom: 1px solid var(--text-dark);
 }
 
 .user-card p {
@@ -128,7 +131,7 @@ main {
     font-weight: 600;
 }
 
-/* ---------- LOGIN SECTION ---------- */
+/* ---------- INLOGGNINGSSEKTION (FORMULÄR & FEL) ---------- */
 .login-section {
     display: flex;
     justify-content: center;
@@ -136,98 +139,122 @@ main {
 }
 
 .login-section form {
-    background-color: var(--bg-box); /* Fondo verde oscuro del formulario */
+    background-color: var(--bg-box);
     display: flex;
     flex-direction: column;
-    gap: 15px; /* Ajuste el espacio entre elementos del formulario */
+    gap: 15px;
     padding: 40px 35px;
-    border-radius: var(--border-radius-large); /* Borde más redondeado */
+    border-radius: var(--border-radius-large);
     width: 100%;
     max-width: 350px;
-    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4); /* Sombra más fuerte y visible */
-    border: 2px solid var(--text-dark); /* Borde oscuro como en la imagen */
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+    border: 2px solid var(--text-dark);
 }
 
-/* NUEVA ESTRUCTURA: Contenedor para Input + Label + Error */
+/* Stil för generellt felmeddelande (inloggningsuppgifter eller välkomst) */
+#general-error {
+    display: none; 
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    margin: -5px 0 10px 0; 
+}
+
+/* Standardstil (grönt för välkomstmeddelanden) */
+#general-error.active {
+    display: block;
+    background-color: #ddf0dd; 
+    color: #4a8a4d; 
+    border-color: #4a8a4d;
+}
+
+/* Stil för felaktiga inloggningsuppgifter (rött) */
+#general-error.active[style*="fdd"] {
+    background-color: #fdd;
+    color: var(--error-red);
+    border-color: var(--error-red);
+}
+
+/* Container för Input + Label + Error */
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 5px; /* Espacio entre label, input y error */
+    gap: 5px;
 }
 
 .login-section label {
-    font-size: 14px; /* Un poco más grande para las etiquetas */
+    font-size: 14px;
     font-weight: 500;
-    color: var(--bg-light); /* Color más claro para las etiquetas */
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); /* Sombra para el texto del label */
+    color: var(--bg-light); 
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .login-section input {
     padding: 12px;
-    border: none; /* Quitamos el borde por defecto */
-    border-radius: 8px; /* Bordes redondeados para inputs */
+    border-radius: 8px;
     outline: none;
     font-size: 14px;
-    background-color: var(--bg-light); /* Fondo claro para inputs */
+    background-color: var(--bg-light);
     color: var(--text-dark);
-    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2); /* Sombra interior para "hundir" el input */
-    border: 1px solid var(--text-dark); /* Borde ligero como en la imagen */
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--text-dark);
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .login-section input::placeholder {
-    color: #5a4b4b; /* Color del placeholder para que se vea como en la imagen */
+    color: #5a4b4b;
 }
 
 .login-section input:focus {
-    border-color: var(--accent); /* Resalta el borde al enfocar */
-    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2), 0 0 5px rgba(228, 196, 138, 0.7); /* Sombra externa sutil al enfocar */
+    border-color: var(--accent);
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2), 0 0 5px rgba(228, 196, 138, 0.7);
 }
 
-/* REGLAS PARA EL MANEJO DE ERRORES DEL JS */
+/* Stil för in-line felmeddelanden (t.ex. tomt fält) */
 .error-message {
-    display: none; /* Oculto por defecto */
+    display: none; 
     font-size: 11px;
-    color: var(--error-red); /* Color de error */
+    color: var(--error-red); 
     font-weight: 600;
     margin-top: 2px;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* Sombra para el texto de error */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .error-message.active {
-    display: block; /* Muestra el mensaje cuando JS lo activa */
+    display: block; 
 }
 
-/* Opcional: Resaltar el input que tiene el error */
+/* Markera input-fältet vid in-line fel */
 .form-group:has(.error-message.active) input {
     border-color: var(--error-red);
 }
 
 .login-btn {
-    background-color: var(--accent); /* Color principal del botón de login */
-    border: 2px solid var(--text-dark); /* Borde más pronunciado */
+    background-color: var(--accent); 
+    border: 2px solid var(--text-dark);
     border-radius: 10px;
     padding: 12px;
     font-weight: bold;
     cursor: pointer;
     transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
-    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3); /* Sombra para el botón */
-    margin-top: 15px; /* Espacio superior */
-    color: var(--text-dark); /* Color de texto del botón */
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+    margin-top: 15px;
+    color: var(--text-dark);
 }
 
 .login-btn:hover {
-    background-color: #e0c189; /* Color de hover */
-    transform: translateY(-2px); /* Efecto de "levantar" */
+    background-color: #e0c189;
+    transform: translateY(-2px);
     box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
 }
 
 .forgot {
     text-align: center;
     font-size: 12px;
-    color: var(--bg-light); /* Color más claro para el texto de "Olvidó Contraseña" */
+    color: var(--bg-light);
     text-decoration: none;
-    margin-top: 8px; /* Ajuste de margen */
+    margin-top: 8px;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
@@ -236,15 +263,15 @@ main {
 }
 
 .create-btn {
-    background-color: var(--bg-light); /* Color más claro para el botón de crear cuenta */
-    border: 2px solid var(--text-dark); /* Borde más pronunciado */
+    background-color: var(--bg-light);
+    border: 2px solid var(--text-dark);
     border-radius: 10px;
     padding: 10px;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3); /* Sombra para el botón */
-    margin-top: 25px; /* Más espacio superior como en la imagen */
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+    margin-top: 25px;
     color: var(--text-dark);
 }
 
@@ -254,21 +281,21 @@ main {
     box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
 }
 
-/* ---------- FOOTER ---------- */
+/* ---------- FOT (FOOTER) ---------- */
 footer {
-    background-color: var(--bg-header); /* Fondo verde oscuro como el header */
+    background-color: var(--bg-header);
     border-top: 2px solid var(--text-dark);
     padding: 20px 60px;
-    color: var(--bg-light); /* Texto del footer más claro */
+    color: var(--bg-light);
 }
 
 footer p {
     margin: 0;
-    color: var(--bg-light); /* Asegura que el texto del p sea claro */
+    color: var(--bg-light);
 }
 
 footer a {
-    color: var(--bg-light); /* Color de los enlaces en el footer */
+    color: var(--bg-light);
     text-decoration: none;
 }
 
@@ -300,14 +327,14 @@ footer a:hover {
     height: 22px;
     cursor: pointer;
     transition: transform 0.2s ease;
-    filter: brightness(1.2); /* Hacer las imágenes de iconos un poco más brillantes si son oscuras */
+    filter: brightness(1.2);
 }
 
 .socials img:hover {
     transform: scale(1.1);
 }
 
-/* ---------- RESPONSIVE ---------- */
+/* ---------- RESPONSIV DESIGN ---------- */
 @media (max-width: 900px) {
     header {
         padding: 12px 20px;
@@ -326,12 +353,12 @@ footer a:hover {
 
     .user-grid {
         max-width: 100%;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Ajuste para móviles */
-        justify-items: center; /* Centrar las tarjetas en móvil */
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        justify-items: center;
     }
 
     .login-section form {
-        max-width: 90%; /* Ajuste para el formulario en móvil */
+        max-width: 90%;
         padding: 30px 25px;
     }
 }

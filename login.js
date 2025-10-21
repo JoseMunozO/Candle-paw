@@ -1,28 +1,35 @@
-// --- 1. Definición de Variables de Elementos HTML (Constantes) ---
+// --- SIMULERAD DATA: Lista över användare i din applikation ---
+// Lägg till fler användare här. CSS:en anpassar sig automatiskt.
+const USERS_DATA = [
+    { id: 'user1', email: 'alice@example.com', name: 'Alice', img: 'img/user1.png', pass: 'pass1' },
+    { id: 'user2', email: 'bob@example.com', name: 'Bob', img: 'img/user2.png', pass: 'pass2' },
+    { id: 'user3', email: 'carl@example.com', name: 'Carl', img: 'img/user3.png', pass: 'pass3' },
+    { id: 'user4', email: 'david@example.com', name: 'David', img: 'img/user4.png', pass: 'pass4' },
+    { id: 'user5', email: 'eva@example.com', name: 'Eva', img: 'img/user5.png', pass: 'pass5' },
+    { id: 'user6', email: 'frank@example.com', name: 'Frank', img: 'img/user6.png', pass: 'pass6' }
+];
 
-// Elementos principales del formulario
+// --- 1. Definition av HTML-elementvariabler (Konstanter) ---
 const loginForm = document.getElementById("loginForm");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
+const createButton = document.getElementById("create-btn"); 
+const userGridContainer = document.querySelector(".user-grid"); 
 
-// Elementos para mostrar errores (Asegúrate que los IDs coincidan con el HTML)
+// Element för att visa fel
 const emailError = document.getElementById("email-error");
 const passwordError = document.getElementById("password-error");
+const generalError = document.getElementById("general-error"); // Fel för inloggningsuppgifter
 
-// Botón de Crear Cuenta (usando el ID que añadimos en el HTML)
-const createButton = document.getElementById("create-btn"); 
 
-// --- 2. Funciones de Ayuda ---
+// --- 2. Hjälpfunktioner ---
 
 /**
- * Muestra u oculta un mensaje de error en un elemento HTML específico.
- * @param {HTMLElement} errorElement - El elemento span/p donde mostrar el error.
- * @param {string} message - El mensaje a mostrar (cadena vacía para ocultar).
+ * Visar eller döljer ett felmeddelande i ett specifikt HTML-element (in-line fel).
  */
 const displayError = (errorElement, message) => {
     if (errorElement) {
         errorElement.textContent = message;
-        // La clase 'active' se usará en CSS para darle estilo (ej. display: block; color: red;)
         if (message) {
             errorElement.classList.add('active'); 
         } else {
@@ -31,54 +38,171 @@ const displayError = (errorElement, message) => {
     }
 };
 
-// --- 3. Funciones de Lógica Principal ---
+/**
+ * Visar eller döljer det generella felmeddelandet (inloggningsuppgifter eller välkomstmeddelande).
+ */
+const displayGeneralError = (message) => {
+    if (generalError) {
+        generalError.textContent = message;
+        if (message) {
+            generalError.classList.add('active'); 
+            
+            // Standardstil för Välkomstmeddelande (grön)
+            generalError.style.backgroundColor = '#ddf0dd'; 
+            generalError.style.color = '#4a8a4d';
+            generalError.style.borderColor = '#4a8a4d';
+
+            // Om det är ett felmeddelande (rött)
+            if (message.includes('felaktiga') || message.includes('incorrectos')) { // Kollar även spansk text för säkerhets skull
+                generalError.style.backgroundColor = '#fdd';
+                generalError.style.color = 'var(--error-red)';
+                generalError.style.borderColor = 'var(--error-red)';
+            }
+        } else {
+            generalError.classList.remove('active'); 
+        }
+    }
+};
+
+// --- 3. Användarlogikfunktioner ---
+
+/**
+ * Sparar ID:t för den senast inloggade användaren i Local Storage.
+ */
+const saveLastUser = (userId) => {
+    localStorage.setItem('lastLoggedInUserId', userId);
+};
+
+/**
+ * Initierar snabbinloggning när användarkortet klickas.
+ * Fyller i e-postfältet och fokuserar på lösenordsfältet.
+ */
+const quickLogin = (email, name) => {
+    // 1. Rensa eventuella gamla fel
+    displayGeneralError(""); 
+    
+    if (emailInput) {
+        // 2. Fyll i e-postfältet
+        emailInput.value = email;
+        
+        // 3. Visa ett välkomstmeddelande
+        displayGeneralError(`Välkommen tillbaka, ${name}! Vänligen ange ditt lösenord.`);
+        
+        // 4. Fokusera på lösenordsfältet
+        if(passwordInput) {
+            passwordInput.value = ''; // Rensa lösenord för säkerhets skull
+            passwordInput.focus();
+        }
+    }
+};
+
+/**
+ * Renderar dynamiskt användarkorten och prioriterar den senast inloggade användaren.
+ */
+const renderUserGrid = () => {
+    if (!userGridContainer) return;
+
+    const lastUserId = localStorage.getItem('lastLoggedInUserId');
+    
+    // 1. Skapa en kopia av datan
+    let usersToDisplay = [...USERS_DATA];
+    
+    // 2. Flytta den senast inloggade användaren till början
+    if (lastUserId) {
+        const lastUserIndex = usersToDisplay.findIndex(u => u.id === lastUserId);
+        if (lastUserIndex !== -1) {
+            const lastUser = usersToDisplay.splice(lastUserIndex, 1)[0];
+            usersToDisplay.unshift(lastUser); 
+        }
+    }
+
+    // 3. Rendera listan
+    userGridContainer.innerHTML = ''; // Rensa befintligt innehåll
+
+    usersToDisplay.forEach(user => {
+        const card = document.createElement('div');
+        card.classList.add('user-card');
+        
+        // Tilldela snabbinloggningsfunktionen vid klick
+        card.addEventListener('click', () => quickLogin(user.email, user.name));
+
+        card.innerHTML = `
+            <img src="${user.img}" alt="${user.name}">
+            <p>${user.name}</p>
+        `;
+        userGridContainer.appendChild(card);
+    });
+};
+
+
+// --- 4. Huvudinloggningslogik ---
 
 const handleLogin = (e) => {
     e.preventDefault(); 
     
-    // Obtención de valores (de forma segura, en caso de que los elementos no existan)
     const email = emailInput ? emailInput.value.trim() : '';
     const password = passwordInput ? passwordInput.value.trim() : '';
     let isValid = true; 
 
-    // Limpiar errores anteriores
+    // 1. Rensa fel
     displayError(emailError, "");
     displayError(passwordError, "");
+    displayGeneralError(""); 
 
-    // --- Validación ---
-    
+    // 2. Validering av tomma fält/format
     if (!email) {
-        displayError(emailError, "El correo electrónico es obligatorio.");
+        displayError(emailError, "E-postadressen är obligatorisk.");
         isValid = false;
-    } 
-    // Usamos checkValidity() si el input existe y es de tipo="email"
-    else if (emailInput && !emailInput.checkValidity()) {
-         displayError(emailError, "Introduce un formato de correo válido.");
+    } else if (emailInput && !emailInput.checkValidity()) {
+         displayError(emailError, "Ange ett giltigt e-postformat.");
          isValid = false;
     }
     
     if (!password) {
-        displayError(passwordError, "La contraseña es obligatoria.");
+        displayError(passwordError, "Lösenordet är obligatoriskt.");
         isValid = false;
     }
 
-    // --- Acción de Éxito ---
+    // 3. Simulerad Inloggningskontroll
     if (isValid) {
-        // En un proyecto real: Llamada a la API/Servidor para autenticar
-        console.log(`[LOGIN OK] Autenticando usuario: ${email}`);
-        alert(`¡Bienvenido de nuevo, ${email}!`); // Puedes reemplazar esto con una redirección real
+        // Hitta användaren i den simulerade datan
+        const foundUser = USERS_DATA.find(u => u.email === email && u.pass === password);
+
+        if (foundUser) {
+            // Framgång
+            console.log(`[INLOGGNING LYCKADES] Autentiserar användare: ${email}`);
+            
+            // ⭐️ SPARA ANVÄNDAREN och UPPDATERA RUTNÄTET
+            saveLastUser(foundUser.id);
+            renderUserGrid(); 
+            
+            alert(`Välkommen tillbaka, ${foundUser.name}!`); 
+            // I en riktig app: window.location.href = '/dashboard';
+        } else {
+            // Felaktiga inloggningsuppgifter
+            console.error("Inloggning misslyckades: Felaktiga uppgifter.");
+            displayGeneralError("Användare eller lösenord är felaktiga. Vänligen försök igen.");
+            
+            if(passwordInput) {
+                passwordInput.value = '';
+            }
+        }
     }
 };
 
 const redirectToCreateAccount = () => {
-    console.log("Redirigiendo a /registro...");
-    alert("Redirigiendo a crear cuenta..."); // Simulación de redirección
-    // window.location.href = "/registro"; 
+    console.log("Omdirigerar till /registrering...");
+    alert("Omdirigerar till sidan för att skapa konto..."); 
 };
 
-// --- 4. Event Listeners ---
 
-// Se comprueba que los elementos existan antes de añadir el listener
+// --- 5. Initialisering ---
+
+// Se till att rutnätet renderas när sidan laddas
+document.addEventListener('DOMContentLoaded', renderUserGrid);
+
+
+// --- 6. Eventlyssnare ---
 if (loginForm) {
     loginForm.addEventListener("submit", handleLogin);
 }

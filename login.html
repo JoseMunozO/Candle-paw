@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Candle Paw - Login</title> 
+    <title>Candle Paw - Logga In</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div class="logo">
             <a href="#"> 
-                <img src="img/logo.png" alt="Candle Paw Logo">
+                <img src="img/logo.png" alt="Candle Paw Logotyp">
             </a>
         </div>
         <nav>
             <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">Store</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="#">Hem</a></li>
+                <li><a href="#">Blogg</a></li>
+                <li><a href="#">Butik</a></li>
+                <li><a href="#">Kontakt</a></li>
             </ul>
         </nav>
     </header>
@@ -27,22 +27,21 @@
         <section class="users-section">
             <h1>CANDLE PAW</h1>
             <div class="user-grid">
-                <div class="user-card"><img src="img/user1.png" alt="User 1"><p>User 1</p></div>
-                <div class="user-card"><img src="img/user2.png" alt="User 2"><p>User 2</p></div>
-                <div class="user-card"><img src="img/user3.png" alt="User 3"><p>User 3</p></div>
-                <div class="user-card"><img src="img/user4.png" alt="User 4"><p>User 4</p></div>
-            </div>
+                </div>
         </section>
 
         <section class="login-section">
             <form id="loginForm">
+                
+                <p class="general-error-message" id="general-error"></p> 
+
                 <div class="form-group">
-                    <label for="email">Email or Phone Number</label>
+                    <label for="email">E-post eller Telefonnummer</label>
                     <input 
                         type="email" 
                         id="email" 
                         name="email" 
-                        placeholder="ejemplo@email.com" 
+                        placeholder="exempel@email.com" 
                         required
                         autocomplete="username"
                     >
@@ -50,21 +49,22 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Password</label>
+                    <label for="password">Lösenord</label>
                     <input 
                         type="password" 
                         id="password" 
                         name="password" 
-                        placeholder="Password" 
+                        placeholder="Lösenord" 
                         required
                         autocomplete="current-password"
                     >
                     <span class="error-message" id="password-error"></span>
                 </div>
 
-                <button type="submit" class="login-btn">LOG IN</button>
-                <a href="#" class="forgot">FORGOT PASSWORD?</a>
-                <button type="button" class="create-btn" id="create-btn">CREATE NEW ACCOUNT</button>
+                <button type="submit" class="login-btn">LOGGA IN</button>
+                <a href="#" class="forgot">GLÖMT LÖSENORD?</a>
+                
+                <button type="button" class="create-btn" id="create-btn">SKAPA NYTT KONTO</button>
             </form>
         </section>
     </main>
