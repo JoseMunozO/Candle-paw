@@ -35,7 +35,7 @@
 
 /* 3. Estilo de la CAJA VERDE del formulario (Copia de .login-section form) */
 .login-form-card {
-    background-color: var(--bg-box); /* Verde oscuro */
+    background-color: var(--bg-box); 
     border-radius: var(--border-radius-large);
     box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
     border: 2px solid var(--text-dark);
@@ -46,15 +46,13 @@
     gap: 15px; 
 }
 
-/* ⭐️ 4. AJUSTES FINOS DE INPUTS (La Solución) ⭐️ */
-
+/* 4. AJUSTES FINOS DE INPUTS */
 .login-form-card .form-group {
     display: flex;
     flex-direction: column;
     gap: 0px; 
 }
 
-/* Estilo para las etiquetas de los campos */
 .login-form-card .form-group label {
     font-size: 20px; 
     color: var(--bg-light); 
@@ -64,57 +62,123 @@
     text-align: center;
 }
 
-/* ⭐️ CLAVE: Forzamos la aplicación de todos los estilos visuales de INPUTS 
-   (Forma, color y sombra) que estaban en .login-section input de style.css.
-*/
 .login-form-card input {
-    /* Forma y Color (Copiado de style.css) */
     padding: 14px; 
-    border-radius: 8px; /* Forma redondeada */
+    border-radius: 8px; 
     font-family: "Grape Nuts", cursive; 
     font-size: 24px; 
-    background-color: var(--bg-light); /* Fondo Beige Claro */
+    background-color: var(--bg-light); 
     color: var(--text-dark); 
-    border: 2px solid var(--border-dark); /* Borde Oscuro */
-    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2); /* Sombra interna */
+    border: 2px solid var(--border-dark); 
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2); 
     
-    /* Layout */
     width: 100%; 
     box-sizing: border-box; 
     margin-bottom: 5px; 
 }
 
-/* Estilo de Placeholder (Copiado de style.css) */
 .login-form-card input::placeholder {
     opacity: 1; 
     font-style: normal; 
     font-family: "Grape Nuts", cursive; 
     font-size: 24px; 
-    color: var(--bg-light); /* Color del texto del placeholder */
-    text-shadow: var(--text-stroke); /* Contorno del placeholder */
+    color: var(--bg-light); 
+    text-shadow: var(--text-stroke); 
 }
 
-/* 5. AJUSTES DEL BOTÓN (La Solución) */
-/* ⭐️ CLAVE: Forzamos el estilo del BOTÓN principal
-   (Color, sombra y texto) que estaba en .login-btn de style.css.
-*/
+/* 5. AJUSTES DEL BOTÓN */
 .login-btn.register-button-override {
-    /* Color y Sombra (Copiado de style.css) */
-    background-color: var(--accent); /* Color Beige/Orange */
+    background-color: var(--accent); 
     color: var(--text-dark); 
     text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.4); 
     border: 2px solid var(--text-dark);
     box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4); 
     
-    /* Layout (Ajustado para la maqueta) */
     padding: 18px 25px; 
-    border-radius: var(--border-radius-base); /* 14px */
+    border-radius: var(--border-radius-base); 
     margin-top: 15px;
     margin-bottom: 5px;
     width: 100%; 
 }
 
-/* 6. Enlace de Login Secundario */
+/* ⭐️ 6. CORRECCIÓN DEL CHECKBOX (LA SOLUCIÓN A LA CASILLA FEA) ⭐️ */
+
+.terms-group {
+    display: flex;
+    align-items: center; /* Alinea verticalmente el checkbox personalizado y el texto */
+    gap: 10px;
+    padding: 5px 0; 
+    font-size: 18px; 
+}
+
+/* Esconde el checkbox nativo */
+.terms-group input[type="checkbox"] {
+    appearance: none; /* Elimina la apariencia por defecto del navegador */
+    -webkit-appearance: none; /* Para navegadores basados en Webkit (Chrome, Safari) */
+    -moz-appearance: none; /* Para Firefox */
+    
+    /* Hacemos el checkbox invisible pero aún interactuable */
+    width: 0; 
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+    position: absolute; /* Lo sacamos del flujo normal */
+}
+
+/* Creamos el estilo visual del checkbox usando un pseudoelemento ::before en el label */
+.terms-group .terms-label {
+    position: relative; /* Para posicionar el pseudoelemento */
+    display: flex; /* Para que el texto y el checkbox se alineen */
+    align-items: center;
+    padding-left: 35px; /* Espacio para nuestro checkbox personalizado */
+    cursor: pointer;
+    
+    /* Hereda estilos de texto */
+    color: var(--bg-light); 
+    text-shadow: var(--text-stroke);
+    font-weight: normal; 
+    text-align: left;
+    margin: 0; /* Asegurarse que no tenga margen extra */
+}
+
+.terms-group .terms-label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%); /* Centra verticalmente */
+    width: 22px; /* Tamaño del cuadrado del checkbox */
+    height: 22px;
+    border: 2px solid var(--text-dark); /* Borde oscuro como tus inputs */
+    background-color: var(--bg-light); /* Fondo beige claro */
+    border-radius: 6px; /* Bordes ligeramente redondeados */
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2); /* Sombra interna como tus inputs */
+    transition: all 0.2s ease;
+}
+
+/* Estilo cuando el checkbox está marcado */
+.terms-group input[type="checkbox"]:checked + .terms-label::before {
+    background-color: var(--accent); /* Color de acento de tu botón */
+    border-color: var(--text-dark);
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3); /* Sombra exterior al marcar */
+}
+
+/* Agregamos un checkmark simple cuando está marcado (opcional, puedes usar una imagen SVG si quieres algo más elaborado) */
+.terms-group input[type="checkbox"]:checked + .terms-label::after {
+    content: '✓'; /* Un simple tick unicode */
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--text-dark); /* Color del tick */
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5); /* Contorno del tick */
+}
+
+
+/* 7. Enlace de Login Secundario */
 .enlace-a-login {
     text-align: center;
     text-decoration: none;
@@ -124,22 +188,8 @@
     margin-top: 10px; 
 }
 
-/* 7. Checkbox y Términos */
-.terms-group {
-    display: flex;
-    align-items: center; 
-    gap: 10px;
-    padding: 5px 0; 
-    font-size: 18px; 
-}
 
-.terms-label {
-    color: var(--bg-light); 
-    text-shadow: var(--text-stroke);
-}
-
-
-/* Media Query para el layout de centrado en móvil */
+/* 8. Media Query para el layout de centrado en móvil */
 @media (max-width: 900px) {
     .register-layout {
         padding: 40px 20px; 
