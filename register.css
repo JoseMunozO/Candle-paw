@@ -1,10 +1,10 @@
 /*
 ==================================================
-  CANDLE PAW REGISTER CSS: AJUSTES FINALES
+  CANDLE PAW REGISTER CSS: SLUTLIGA JUSTERINGAR
 ==================================================
 */
 
-/* 1. LAYOUT PRINCIPAL (Centrado estilo Figma y Adaptativo) */
+/* 1. HUVUDLAYOUT (Centrerat enligt Figma och Anpassningsbart) */
 .register-layout {
     display: flex; 
     justify-content: center; 
@@ -24,7 +24,7 @@
     max-width: 450px; 
 }
 
-/* 2. TÍTULOS */
+/* 2. RUBRIKER */
 .register-title {
     margin: 0;
 }
@@ -32,7 +32,7 @@
     margin: -5px 0 15px 0; 
 }
 
-/* 3. Estilo de la CAJA VERDE del formulario */
+/* 3. STIL FÖR FORMULÄRLODA (GRÖN BOX) */
 .login-form-card {
     background-color: var(--bg-box); 
     border-radius: var(--border-radius-large);
@@ -45,7 +45,7 @@
     gap: 15px; 
 }
 
-/* 4. AJUSTES FINOS DE INPUTS */
+/* 4. FINJUSTERING AV INPUT-FÄLT */
 .login-form-card .form-group {
     display: flex;
     flex-direction: column;
@@ -62,7 +62,7 @@
 }
 
 .login-form-card input {
-    /* Forzamos el estilo visual de style.css */
+    /* Tvingar visuell stil från style.css */
     padding: 14px; 
     border-radius: 8px; 
     font-family: "Grape Nuts", cursive; 
@@ -86,7 +86,7 @@
     text-shadow: var(--text-stroke); 
 }
 
-/* 5. AJUSTES DEL BOTÓN */
+/* 5. JUSTERING AV KNAPP */
 .login-btn.register-button-override {
     background-color: var(--accent); 
     color: var(--text-dark); 
@@ -101,7 +101,7 @@
     width: 100%; 
 }
 
-/* 6. CORRECCIÓN DE CHECKBOX (La solución final) */
+/* 6. KORRIGERING AV CHECKBOX (Slutlig lösning) */
 .terms-group {
     display: flex;
     align-items: center; 
@@ -168,7 +168,7 @@
     text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5); 
 }
 
-/* 7. AJUSTES DEL CAMPO DE GÉNERO (RADIO BUTTONS) */
+/* 7. JUSTERING AV KÖNSFÄLT (RADIO BUTTONS) */
 .gender-group-container {
     width: 100%;
     margin-bottom: 10px; 
@@ -207,7 +207,7 @@
     padding: 10px 5px;
     cursor: pointer;
     
-    /* Estilo visual de Candle Paw */
+    /* Visuell stil för Candle Paw */
     font-family: "Grape Nuts", cursive;
     font-size: 20px;
     border-radius: 8px; 
@@ -229,8 +229,7 @@
     background-color: #d1bda2; 
 }
 
-
-/* 8. Enlace de Login Secundario */
+/* 8. LÄNK TILL SEKUNDÄR INLOGGNING */
 .enlace-a-login {
     text-align: center;
     text-decoration: none;
@@ -240,8 +239,7 @@
     margin-top: 10px; 
 }
 
-
-/* 9. Media Query para el layout de centrado en móvil (ADAPTATIVO) */
+/* 9. Media Query för mobil layout (ANPASSNINGSBAR) */
 @media (max-width: 900px) {
     .register-layout {
         padding: 40px 20px; 
