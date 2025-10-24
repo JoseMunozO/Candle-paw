@@ -1,4 +1,4 @@
-// ⭐️ ASSETS PREDETERMINADOS POR GÉNERO (Necesarios para la lógica de abajo) ⭐️
+// ⭐️ FÖRVALDA ASSETS PER KÖN (Nödvändiga för logiken nedan) ⭐️
 const DEFAULT_ASSETS = {
     MALE: 'default_male.png',
     FEMALE: 'default_female.png',
@@ -6,19 +6,19 @@ const DEFAULT_ASSETS = {
 };
 
 // --- SIMULERAD DATA: Lista över användare (Mock Data) ---
-// ⭐️ Añadido el campo 'gender' ⭐️
+// ⭐️ Fältet 'gender' har lagts till ⭐️
 const USERS_DATA = [
-    // Alice: Tiene imagen propia.
+    // Alice: Har egen bild
     { id: 'user1', email: 'alice@example.com', name: 'Alice', gender: 'FEMALE', img: '', pass: 'pass1' },
-    // Bob: No tiene imagen (usará default_male.png).
+    // Bob: Ingen bild (kommer använda default_male.png)
     { id: 'user2', email: 'bob@example.com', name: 'Bob', gender: 'MALE', img: '', pass: 'pass2' }, 
-    // Carl: No tiene imagen (usará default_male.png).
+    // Carl: Ingen bild (kommer använda default_male.png)
     { id: 'user3', email: 'carl@example.com', name: 'Carl', gender: 'MALE', img: '', pass: 'pass3' },
-    // David: Tiene imagen propia.
+    // David: Har egen bild
     { id: 'user4', email: 'david@example.com', name: 'David', gender: 'MALE', img: '', pass: 'pass4' },
-    // Eva: No tiene imagen (usará default_female.png).
+    // Eva: Ingen bild (kommer använda default_female.png)
     { id: 'user5', email: 'eva@example.com', name: 'Eva', gender: 'FEMALE', img: '', pass: 'pass5' },
-    // Frank: Género desconocido (usará default.png).
+    // Frank: Okänt kön (kommer använda default.png)
     { id: 'user6', email: 'frank@example.com', name: 'Frank', gender: 'UNKNOWN', img: '', pass: 'pass6' }
 ];
 
@@ -29,7 +29,7 @@ const passwordInput = document.getElementById("password");
 const createButton = document.getElementById("create-btn"); 
 const userGridContainer = document.querySelector(".user-grid"); 
 
-// Element för att visa fel
+// Element för att visa felmeddelanden
 const emailError = document.getElementById("email-error");
 const passwordError = document.getElementById("password-error");
 const generalError = document.getElementById("general-error"); 
@@ -54,7 +54,7 @@ const displayError = (errorElement, message) => {
 };
 
 /**
- * Visar det generella felmeddelandet con los estilos exactos de la maqueta.
+ * Visar det generella felmeddelandet med exakta stilar från designen.
  */
 const displayGeneralError = (message, isSuccess = false) => {
     if (generalError) {
@@ -85,18 +85,18 @@ const quickLogin = (email, name) => {
     displayError(emailError, "");
     displayError(passwordError, "");
     
-    // ⭐️ CORRECCIÓN DEL BUG: Se asegura que ambos inputs existan antes de manipularlos ⭐️
+    // ⭐️ BUGFIX: Säkerställer att båda input-fälten finns innan manipulation ⭐️
     if (emailInput && passwordInput) {
         emailInput.value = email;
-        passwordInput.value = ''; // Limpiamos la contraseña
-        passwordInput.focus(); // Enfocamos el campo
+        passwordInput.value = ''; // Rensar lösenordet
+        passwordInput.focus(); // Sätter fokus på fältet
         
         displayGeneralError(`Välkommen tillbaka, ${name}! Vänligen ange ditt lösenord.`, true);
     }
 };
 
 /**
- * Lógica para seleccionar la imagen del usuario basado en el género y renderizar la cuadrícula.
+ * Logik för att välja användarens bild baserat på kön och rendera rutnätet.
  */
 const renderUserGrid = () => {
     if (!userGridContainer) return;
@@ -105,7 +105,7 @@ const renderUserGrid = () => {
     
     let usersToDisplay = [...USERS_DATA];
     
-    // Mueve el último usuario al principio
+    // Flyttar den senaste användaren till början
     if (lastUserId) {
         const lastUserIndex = usersToDisplay.findIndex(u => u.id === lastUserId);
         if (lastUserIndex !== -1) {
@@ -114,7 +114,7 @@ const renderUserGrid = () => {
         }
     }
 
-    // Guarda el CTA card para reinsertarlo después
+    // Sparar CTA-kortet för att återinfoga det senare
     const ctaCard = userGridContainer.querySelector('.cta-card');
     userGridContainer.innerHTML = ''; 
 
@@ -122,7 +122,7 @@ const renderUserGrid = () => {
         const card = document.createElement('div');
         card.classList.add('user-card');
         
-        // LÓGICA DE SELECCIÓN DE IMAGEN POR GÉNERO
+        // LOGIK FÖR ATT VÄLJA BILD PER KÖN
         let userImgSrc = user.img ? user.img : ''; 
 
         if (!userImgSrc || userImgSrc.trim() === '') {
@@ -145,7 +145,7 @@ const renderUserGrid = () => {
         userGridContainer.appendChild(card);
     });
     
-    // Reinserta el CTA card
+    // Återinfogar CTA-kortet
     if (ctaCard) {
         userGridContainer.appendChild(ctaCard);
     }
@@ -167,7 +167,7 @@ const setupInputFocus = () => {
 
 
 /**
- * Maneja el evento de envío del formulario de inicio de sesión.
+ * Hanterar inloggningsformulärets submit-event.
  */
 const handleLogin = (e) => {
     e.preventDefault(); 
@@ -176,12 +176,12 @@ const handleLogin = (e) => {
     const password = passwordInput ? passwordInput.value.trim() : '';
     let isValid = true; 
 
-    // 1. Limpiar errores anteriores
+    // 1. Rensar tidigare fel
     displayError(emailError, "");
     displayError(passwordError, "");
     displayGeneralError(""); 
 
-    // 2. Validación de campos
+    // 2. Validering av fält
     if (!email) {
         displayError(emailError, "E-postadressen är obligatorisk.");
         isValid = false;
@@ -195,24 +195,24 @@ const handleLogin = (e) => {
         isValid = false;
     }
 
-    // 3. Autenticación y manejo de errores generales
+    // 3. Autentisering och hantering av generella fel
     if (isValid) {
-        // Busca al usuario que coincida con email Y contraseña en la data simulada
+        // Hittar användare som matchar email OCH lösenord i mock-datan
         const foundUser = USERS_DATA.find(u => u.email === email && u.pass === password);
 
         if (foundUser) {
-            // ÉXITO
+            // LYCKAD INLOGGNING
             saveLastUser(foundUser.id);
             renderUserGrid(); 
             displayGeneralError(`Inloggning lyckades! Välkommen till CANDLE PAW, ${foundUser.name}.`, true); 
             
-            // Limpiar inputs después del éxito
+            // Rensar inputs efter lyckad inloggning
             emailInput.value = '';
             passwordInput.value = '';
         } else {
-            // ERROR: Credenciales incorrectas
+            // FEL: Felaktiga uppgifter
             displayGeneralError("Användare eller lösenord är felaktiga. Vänligen försök igen."); 
-            passwordInput.value = ''; // Se recomienda limpiar solo la contraseña por seguridad
+            passwordInput.value = ''; // Endast lösenordet rensas av säkerhetsskäl
         }
     }
 };
@@ -222,7 +222,7 @@ const redirectToCreateAccount = () => {
 };
 
 
-// --- 6. Initialisering y Eventlyssnare ---
+// --- 6. Initialisering och eventlyssnare ---
 
 document.addEventListener('DOMContentLoaded', () => {
     displayGeneralError(""); 

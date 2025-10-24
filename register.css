@@ -1,11 +1,10 @@
 /*
 ==================================================
-  CANDLE PAW REGISTER CSS: AJUSTES DEFINITIVOS
-  (Garantiza que inputs y botones usen los estilos de style.css)
+  CANDLE PAW REGISTER CSS: SLUTLIGA JUSTERINGAR
 ==================================================
 */
 
-/* 1. LAYOUT PRINCIPAL (Centrado estilo Figma) */
+/* 1. HUVUDLAYOUT (Centrerat enligt Figma och Anpassningsbart) */
 .register-layout {
     display: flex; 
     justify-content: center; 
@@ -25,7 +24,7 @@
     max-width: 450px; 
 }
 
-/* 2. TÍTULOS */
+/* 2. RUBRIKER */
 .register-title {
     margin: 0;
 }
@@ -33,7 +32,7 @@
     margin: -5px 0 15px 0; 
 }
 
-/* 3. Estilo de la CAJA VERDE del formulario (Copia de .login-section form) */
+/* 3. STIL FÖR FORMULÄRLODA (GRÖN BOX) */
 .login-form-card {
     background-color: var(--bg-box); 
     border-radius: var(--border-radius-large);
@@ -46,7 +45,7 @@
     gap: 15px; 
 }
 
-/* 4. AJUSTES FINOS DE INPUTS */
+/* 4. FINJUSTERING AV INPUT-FÄLT */
 .login-form-card .form-group {
     display: flex;
     flex-direction: column;
@@ -63,6 +62,7 @@
 }
 
 .login-form-card input {
+    /* Tvingar visuell stil från style.css */
     padding: 14px; 
     border-radius: 8px; 
     font-family: "Grape Nuts", cursive; 
@@ -86,7 +86,7 @@
     text-shadow: var(--text-stroke); 
 }
 
-/* 5. AJUSTES DEL BOTÓN */
+/* 5. JUSTERING AV KNAPP */
 .login-btn.register-button-override {
     background-color: var(--accent); 
     color: var(--text-dark); 
@@ -101,46 +101,39 @@
     width: 100%; 
 }
 
-/* ⭐️ 6. CORRECCIÓN DEL CHECKBOX (LA SOLUCIÓN A LA CASILLA FEA) ⭐️ */
-
+/* 6. KORRIGERING AV CHECKBOX (Slutlig lösning) */
 .terms-group {
     display: flex;
-    align-items: center; /* Alinea verticalmente el checkbox personalizado y el texto */
+    align-items: center; 
     gap: 10px;
     padding: 5px 0; 
     font-size: 18px; 
 }
 
-/* Esconde el checkbox nativo */
 .terms-group input[type="checkbox"] {
-    appearance: none; /* Elimina la apariencia por defecto del navegador */
-    -webkit-appearance: none; /* Para navegadores basados en Webkit (Chrome, Safari) */
-    -moz-appearance: none; /* Para Firefox */
-    
-    /* Hacemos el checkbox invisible pero aún interactuable */
+    appearance: none; 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    position: absolute; 
     width: 0; 
     height: 0;
     margin: 0;
     padding: 0;
-    border: none;
     overflow: hidden;
-    position: absolute; /* Lo sacamos del flujo normal */
 }
 
-/* Creamos el estilo visual del checkbox usando un pseudoelemento ::before en el label */
 .terms-group .terms-label {
-    position: relative; /* Para posicionar el pseudoelemento */
-    display: flex; /* Para que el texto y el checkbox se alineen */
+    position: relative; 
+    display: flex; 
     align-items: center;
-    padding-left: 35px; /* Espacio para nuestro checkbox personalizado */
+    padding-left: 35px; 
     cursor: pointer;
     
-    /* Hereda estilos de texto */
     color: var(--bg-light); 
     text-shadow: var(--text-stroke);
     font-weight: normal; 
     text-align: left;
-    margin: 0; /* Asegurarse que no tenga margen extra */
+    margin: 0; 
 }
 
 .terms-group .terms-label::before {
@@ -148,37 +141,95 @@
     position: absolute;
     left: 0;
     top: 50%;
-    transform: translateY(-50%); /* Centra verticalmente */
-    width: 22px; /* Tamaño del cuadrado del checkbox */
+    transform: translateY(-50%); 
+    width: 22px; 
     height: 22px;
-    border: 2px solid var(--text-dark); /* Borde oscuro como tus inputs */
-    background-color: var(--bg-light); /* Fondo beige claro */
-    border-radius: 6px; /* Bordes ligeramente redondeados */
-    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2); /* Sombra interna como tus inputs */
+    border: 2px solid var(--text-dark); 
+    background-color: var(--bg-light); 
+    border-radius: 6px; 
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2); 
     transition: all 0.2s ease;
 }
 
-/* Estilo cuando el checkbox está marcado */
 .terms-group input[type="checkbox"]:checked + .terms-label::before {
-    background-color: var(--accent); /* Color de acento de tu botón */
+    background-color: var(--accent); 
     border-color: var(--text-dark);
-    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3); /* Sombra exterior al marcar */
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3); 
 }
 
-/* Agregamos un checkmark simple cuando está marcado (opcional, puedes usar una imagen SVG si quieres algo más elaborado) */
 .terms-group input[type="checkbox"]:checked + .terms-label::after {
-    content: '✓'; /* Un simple tick unicode */
+    content: '✓'; 
     position: absolute;
     left: 4px;
     top: 50%;
     transform: translateY(-50%);
     font-size: 20px;
-    color: var(--text-dark); /* Color del tick */
-    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5); /* Contorno del tick */
+    color: var(--text-dark); 
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5); 
 }
 
+/* 7. JUSTERING AV KÖNSFÄLT (RADIO BUTTONS) */
+.gender-group-container {
+    width: 100%;
+    margin-bottom: 10px; 
+}
 
-/* 7. Enlace de Login Secundario */
+.gender-label {
+    font-size: 20px; 
+    color: var(--bg-light); 
+    text-shadow: var(--text-stroke);
+    margin-bottom: 5px;
+    display: block; 
+    text-align: center;
+}
+
+.radio-options {
+    display: flex;
+    justify-content: space-between; 
+    gap: 10px;
+}
+
+.radio-options input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    position: absolute; 
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.radio-button-label {
+    flex-grow: 1; 
+    text-align: center;
+    padding: 10px 5px;
+    cursor: pointer;
+    
+    /* Visuell stil för Candle Paw */
+    font-family: "Grape Nuts", cursive;
+    font-size: 20px;
+    border-radius: 8px; 
+    background-color: var(--bg-light); 
+    color: var(--text-dark); 
+    border: 2px solid var(--border-dark); 
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.radio-options input[type="radio"]:checked + .radio-button-label {
+    background-color: var(--accent); 
+    color: var(--text-dark);
+    border-color: var(--text-dark);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.radio-button-label:hover {
+    background-color: #d1bda2; 
+}
+
+/* 8. LÄNK TILL SEKUNDÄR INLOGGNING */
 .enlace-a-login {
     text-align: center;
     text-decoration: none;
@@ -188,8 +239,7 @@
     margin-top: 10px; 
 }
 
-
-/* 8. Media Query para el layout de centrado en móvil */
+/* 9. Media Query för mobil layout (ANPASSNINGSBAR) */
 @media (max-width: 900px) {
     .register-layout {
         padding: 40px 20px; 
