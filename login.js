@@ -194,6 +194,12 @@ const handleLogin = (e) => {
             
             emailInput.value = '';
             passwordInput.value = '';
+            
+            // CORRECCIÓN AQUÍ: Redirige a stora.html después de 2 segundos
+            setTimeout(() => {
+                window.location.href = 'stora.html'; 
+            }, 2000); 
+            
         } else {
             displayGeneralError("Användare eller lösenord är felaktiga. Vänligen försök igen."); 
             passwordInput.value = '';
