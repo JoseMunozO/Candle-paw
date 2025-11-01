@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CANDLE PAW - Logga In</title>
     
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Grape+Nuts&display=swap" rel="stylesheet">
     
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Header med logotyp och navigering -->
     <header>
         <div class="logo">
             <a href="home.html" title="Gå till CANDLE PAWs startsida">
@@ -21,23 +21,19 @@
             </a>
         </div>
         
-        <!-- Hamburgermeny för mobil -->
         <div class="hamburger-menu" id="hamburger">☰</div>
 
-        <!-- Huvudnavigering -->
         <nav id="main-nav">
             <ul>
                 <li><a href="#">Hem</a></li>
                 <li><a href="#">Blogg</a></li>
-                <li><a href="#">Butik</a></li>
+                <li><a href="stora.html">Butik</a></li>
                 <li><a href="#">Kontakt</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Huvudinnehåll -->
     <main>
-        <!-- Sektion för användarkort -->
         <section class="users-section">
             <h1>CANDLE PAW</h1>
             <p class="brand-subtitle">Välkommen till vår doftande familj. Logga in för att bli en del av gemenskapen!</p>
@@ -49,7 +45,6 @@
             </div>
         </section>
 
-        <!-- Sektion för inloggningsformulär -->
         <section class="login-section">
             <form id="loginForm">
                 <div id="general-error" class="error-message-style"></div> 
@@ -75,10 +70,8 @@
         </section>
     </main>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-container">
-            <!-- Kontaktinformation -->
             <div class="contact footer-link-group">
                 <h4>Kontakt & Support</h4>
                 <p>hej@candlepaw.se</p>
@@ -86,16 +79,14 @@
                 <p>Mån-Fre: 9:00 - 17:00</p>
             </div>
             
-            <!-- Snabbnavigering -->
             <div class="footer-link-group">
                 <h4>Snabbnavigering</h4>
                 <a href="#">Hem</a>
                 <a href="#">Blogg</a>
-                <a href="#">Butik</a>
+                <a href="stora.html">Butik</a>
                 <a href="#">FAQ</a>
             </div>
             
-            <!-- Juridisk information -->
             <div class="footer-link-group">
                 <h4>Juridisk info</h4>
                 <a href="#">Användarvillkor</a>
@@ -104,20 +95,18 @@
                 <a href="#">Retur & Frakt</a>
             </div>
             
-            <!-- Sociala medier -->
             <div class="footer-link-group">
                 <h4>Följ oss</h4>
                 <div class="socials">
-                    <a href="#"><img src="instagram-icon.png" alt="Instagram"></a>
-                    <a href="#"><img src="facebook-icon.png" alt="Facebook"></a>
-                    <a href="#"><img src="pinterest-icon.png" alt="Pinterest"></a>
+                    <a href="#" title="Följ oss på Instagram"><i class="fa fa-instagram"></i></a>
+                    <a href="#" title="Följ oss på Facebook"><i class="fa fa-facebook"></i></a>
+                    <a href="#" title="Följ oss på Pinterest"><i class="fa fa-pinterest-p"></i></a>
                 </div>
             </div>
         </div>
         <p class="copyright">&copy; 2025 CANDLE PAW. Handgjort med kärlek. Alla rättigheter reserverade.</p>
     </footer>
 
-    <!-- Skript -->
     <script src="global.js"></script>
     <script src="login.js"></script> 
 </body>

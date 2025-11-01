@@ -4,7 +4,7 @@
 ==================================================
 */
 
-/* 1. HUVUDLAYOUT (Centrerat enligt Figma och Anpassningsbart) */
+/* 1. HUVUDLAYOUT (Centrat según Figma y Adaptable) */
 .register-layout {
     display: flex; 
     justify-content: center; 
@@ -21,7 +21,7 @@
     align-items: center; 
     text-align: center;
     width: 100%;
-    max-width: 450px; 
+    max-width: 550px; 
 }
 
 /* 2. RUBRIKER */
@@ -40,33 +40,33 @@
     border: 2px solid var(--text-dark);
     
     width: 100%;
-    max-width: 400px; 
-    padding: 35px 40px; 
-    gap: 15px; 
+    padding: 40px 45px; 
+    display: flex; 
+    flex-direction: column;
+    gap: 20px; 
 }
 
 /* 4. FINJUSTERING AV INPUT-FÄLT */
 .login-form-card .form-group {
     display: flex;
     flex-direction: column;
-    gap: 0px; 
+    gap: 8px; 
 }
 
 .login-form-card .form-group label {
-    font-size: 20px; 
+    font-size: 24px; 
     color: var(--bg-light); 
     text-shadow: var(--text-stroke);
-    margin-bottom: 5px;
+    margin-bottom: 0px;
     align-self: center; 
     text-align: center;
 }
 
 .login-form-card input {
-    /* Tvingar visuell stil från style.css */
-    padding: 14px; 
+    padding: 16px; 
     border-radius: 8px; 
     font-family: "Grape Nuts", cursive; 
-    font-size: 24px; 
+    font-size: 28px; 
     background-color: var(--bg-light); 
     color: var(--text-dark); 
     border: 2px solid var(--border-dark); 
@@ -74,14 +74,14 @@
     
     width: 100%; 
     box-sizing: border-box; 
-    margin-bottom: 5px; 
+    margin-bottom: 0px; 
 }
 
 .login-form-card input::placeholder {
     opacity: 1; 
     font-style: normal; 
     font-family: "Grape Nuts", cursive; 
-    font-size: 24px; 
+    font-size: 28px; 
     color: var(--bg-light); 
     text-shadow: var(--text-stroke); 
 }
@@ -94,6 +94,7 @@
     border: 2px solid var(--text-dark);
     box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4); 
     
+    font-size: 30px; 
     padding: 18px 25px; 
     border-radius: var(--border-radius-base); 
     margin-top: 15px;
@@ -101,13 +102,13 @@
     width: 100%; 
 }
 
-/* 6. KORRIGERING AV CHECKBOX (Slutlig lösning) */
+/* 6. KORRIGERING AV CHECKBOX (Estilo Candle Paw) */
 .terms-group {
     display: flex;
     align-items: center; 
     gap: 10px;
     padding: 5px 0; 
-    font-size: 18px; 
+    font-size: 20px; 
 }
 
 .terms-group input[type="checkbox"] {
@@ -126,7 +127,7 @@
     position: relative; 
     display: flex; 
     align-items: center;
-    padding-left: 35px; 
+    padding-left: 38px; 
     cursor: pointer;
     
     color: var(--bg-light); 
@@ -134,6 +135,7 @@
     font-weight: normal; 
     text-align: left;
     margin: 0; 
+    line-height: 1.4;
 }
 
 .terms-group .terms-label::before {
@@ -142,8 +144,8 @@
     left: 0;
     top: 50%;
     transform: translateY(-50%); 
-    width: 22px; 
-    height: 22px;
+    width: 24px; 
+    height: 24px;
     border: 2px solid var(--text-dark); 
     background-color: var(--bg-light); 
     border-radius: 6px; 
@@ -163,22 +165,35 @@
     left: 4px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 20px;
+    font-size: 22px;
     color: var(--text-dark); 
     text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5); 
 }
 
-/* 7. JUSTERING AV KÖNSFÄLT (RADIO BUTTONS) */
+/* Enlaces dentro del texto de términos (Användarvillkor, etc.) */
+.terms-group .terms-label a {
+    color: var(--bg-light); 
+    text-shadow: var(--text-stroke);
+    font-weight: bold;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.terms-group .terms-label a:hover {
+    color: var(--accent);
+}
+
+/* 7. JUSTERING AV KÖNSFÄLT (RADIO BUTTONS) - ESTILO RESTAURADO Y AUMENTADO */
 .gender-group-container {
     width: 100%;
     margin-bottom: 10px; 
 }
 
 .gender-label {
-    font-size: 20px; 
+    font-size: 24px; 
     color: var(--bg-light); 
     text-shadow: var(--text-stroke);
-    margin-bottom: 5px;
+    margin-bottom: 8px; 
     display: block; 
     text-align: center;
 }
@@ -186,9 +201,10 @@
 .radio-options {
     display: flex;
     justify-content: space-between; 
-    gap: 10px;
+    gap: 15px; /* Más espacio entre los botones */
 }
 
+/* Ocultar el input de radio nativo */
 .radio-options input[type="radio"] {
     appearance: none;
     -webkit-appearance: none;
@@ -201,39 +217,45 @@
     overflow: hidden;
 }
 
+/* **ESTILO VISUAL DEL BOTÓN/ETIQUETA** */
 .radio-button-label {
     flex-grow: 1; 
     text-align: center;
-    padding: 10px 5px;
+    /* ⭐️ CAMBIO: Padding más grande ⭐️ */
+    padding: 15px 10px; 
     cursor: pointer;
     
-    /* Visuell stil för Candle Paw */
     font-family: "Grape Nuts", cursive;
-    font-size: 20px;
+    /* ⭐️ CAMBIO: Fuente más grande ⭐️ */
+    font-size: 24px; 
     border-radius: 8px; 
     background-color: var(--bg-light); 
     color: var(--text-dark); 
     border: 2px solid var(--border-dark); 
-    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2); /* Sombra exterior para dar volumen */
     transition: all 0.2s ease;
 }
 
+/* **ESTADO SELECCIONADO** */
 .radio-options input[type="radio"]:checked + .radio-button-label {
-    background-color: var(--accent); 
+    background-color: var(--accent); /* Resaltar con el color de acento */
     color: var(--text-dark);
     border-color: var(--text-dark);
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4); /* Sombra más fuerte al seleccionar */
+    transform: translateY(-2px);
 }
 
+/* **ESTADO HOVER** */
 .radio-button-label:hover {
-    background-color: #d1bda2; 
+    background-color: #d1bda2; /* Color ligeramente más oscuro en hover */
 }
+
 
 /* 8. LÄNK TILL SEKUNDÄR INLOGGNING */
 .enlace-a-login {
     text-align: center;
     text-decoration: none;
-    font-size: 20px; 
+    font-size: 24px; 
     color: var(--bg-light); 
     text-shadow: var(--text-stroke);
     margin-top: 10px; 
@@ -247,5 +269,57 @@
     }
     .register-section-container {
         max-width: 90%;
+    }
+}
+
+/* Media Query específica para móviles pequeños */
+@media (max-width: 650px) {
+    .login-form-card {
+        padding: 30px 20px; 
+        gap: 15px;
+    }
+    
+    /* Reducción de fuentes general para móvil */
+    .login-form-card .form-group label, 
+    .gender-label {
+        font-size: 20px;
+    }
+
+    .login-form-card input, 
+    .login-form-card input::placeholder {
+        font-size: 22px;
+        padding: 12px;
+    }
+    
+    .login-btn.register-button-override {
+        font-size: 24px;
+        padding: 15px 25px;
+    }
+
+    /* Ajuste de radio buttons en móvil */
+    .radio-button-label {
+        font-size: 18px;
+        padding: 10px 5px;
+    }
+
+    /* Ajuste de términos en móvil */
+    .terms-group {
+        font-size: 16px; 
+    }
+    
+    .terms-group .terms-label {
+        padding-left: 30px; 
+    }
+    .terms-group .terms-label::before {
+        width: 20px; 
+        height: 20px;
+    }
+    .terms-group input[type="checkbox"]:checked + .terms-label::after {
+        font-size: 18px;
+        left: 3px; 
+    }
+
+    .enlace-a-login {
+        font-size: 20px;
     }
 }
